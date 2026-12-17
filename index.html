@@ -7,20 +7,20 @@
 <meta name="description" content="Melani Arakkal Lazar: M.Sc. Intelligent Robotics student in Nuremberg, open to roles in Nuremberg and Munich. ROS 2, control engineering on robot hardware, computer vision. Open to Werkstudent roles in robotics, automation and AI software.">
 <meta property="og:title" content="Melani Arakkal Lazar · Robotics &amp; Automation Engineer">
 <meta property="og:description" content="ROS 2 navigation and SLAM, control on real hardware, computer vision. Projects, lab demo videos, an interactive LiDAR demo and CV.">
-<meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image-v3.png">
+<meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image-v4.png">
 <meta property="og:url" content="https://melani-arakkal-lazar.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f5f6f8;--paper:#ffffff;--ink:#1a2238;--mute:#5a6275;--line:#dde1e8;--card:#ffffff;--alt:#eef1f6;--acc:#2457c5;--acc-ink:#1d47a6;--blue:#2457c5;
 --butter:#e8eefb;--lilac:#fff;--mint:#fff;--peach:#fff;--sky:#fff;--pink:#fff;--sand:#fff;--teal:#fff;--r:16px;--bd:1px solid #d5dae3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(#e4e8ef 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#e4e8ef 1px,transparent 1px) 0 0/28px 28px,var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.mono{font-family:Montserrat,system-ui,sans-serif;margin:0;line-height:1.12}
 a{color:var(--acc-ink)}
 img,svg,video{max-width:100%;display:block}
@@ -28,7 +28,8 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .page{max-width:1120px;margin:0 auto;padding:18px max(3.5vw,14px) 40px}
 .card{background:var(--paper);border:var(--bd);border-radius:var(--r);padding:clamp(18px,2.6vw,30px);position:relative;box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05)}
-.lbl{font:700 13px Montserrat,sans-serif;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
+.lbl{font:600 12px "JetBrains Mono",ui-monospace,monospace;color:var(--acc-ink);margin:0 0 12px;letter-spacing:.06em;text-transform:uppercase}.lbl::before{content:"// ";color:#9aa6bf}
+.mono2{font-family:"JetBrains Mono",ui-monospace,monospace}
 /* nav */
 nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:14px;background:var(--paper);border:var(--bd);border-radius:var(--r);padding:10px 16px;box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05)}
 .logo{font:800 20px Montserrat,sans-serif;text-decoration:none;color:var(--ink);flex:none}
@@ -55,7 +56,12 @@ body[data-f=about] [data-c]:not([data-c~=about]),body[data-f=work] [data-c]:not(
 .hl{font-weight:700;color:var(--acc-ink)}
 .hero p.lead{max-width:40em;margin:0 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#22a06b;margin-right:7px;box-shadow:0 0 0 3px rgba(34,160,107,.18);vertical-align:1px}
 .chips li{border:1px solid #cfd5df;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--paper)}
+#hmap{position:absolute;right:28px;top:178px;width:290px;height:178px;border:1px solid #cfd5df;border-radius:12px;background:#f1f3f7}
+.hcap{position:absolute;right:28px;top:362px;width:290px;margin:0;font:500 11px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-align:right}
+@media(min-width:861px){.hero{min-height:400px}}
+@media(max-width:860px){#hmap,.hcap{position:static;width:100%;max-width:420px;margin-top:16px}#hmap{height:auto;aspect-ratio:29/17}.hcap{text-align:left;margin-top:6px}}
 .notes{position:absolute;right:28px;top:28px;display:flex;gap:6px}
 .note{display:block;width:142px;background:#fff;border:var(--bd);border-radius:12px;padding:20px 14px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05);transition:transform .2s;position:relative}
 .note+.note{background:#fff}
@@ -83,7 +89,7 @@ body[data-f=about] [data-c]:not([data-c~=about]),body[data-f=work] [data-c]:not(
 .kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;margin:0 0 18px}.kv dt{font:700 14px Montserrat,sans-serif}.kv dd{margin:0;color:#3b3f5c}
 @media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr);gap:0}.kv dd{margin-bottom:8px}}
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi div{border:1px solid #cfd5df;border-radius:14px;padding:10px 12px;background:#fff}
-.kpi b{display:block;font:800 clamp(20px,2.2vw,26px) Montserrat,sans-serif}.kpi span{font-size:12.5px;color:var(--mute)}
+.kpi b{display:block;font:600 clamp(19px,2vw,24px) "JetBrains Mono",ui-monospace,monospace;color:var(--acc-ink)}.kpi span{font-size:12.5px;color:var(--mute)}
 @media(max-width:600px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* chat */
 .chat{background:var(--butter);display:flex;flex-direction:column;gap:10px;min-height:330px}
@@ -132,7 +138,7 @@ form.send button{width:36px;height:36px;border-radius:50%;border:0;background:va
 .proj .vis video{border-radius:10px;width:100%}
 .proj h3{font-size:clamp(19px,2vw,23px);font-weight:800}
 .proj .one{margin:0;color:#3b3f5c}
-.proj .meta{font:700 12.5px Montserrat,sans-serif;color:var(--mute)}
+.proj .meta{font:600 11.5px "JetBrains Mono",ui-monospace,monospace;color:var(--acc-ink);letter-spacing:.04em;text-transform:uppercase}
 .proj .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:auto}
 .proj .chips li{font-size:12.5px;padding:2px 10px;background:rgba(255,255,255,.7)}
 .open{font:700 14px Montserrat,sans-serif;border:var(--bd);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer}
@@ -238,11 +244,13 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
   <h1>Melani Arakkal Lazar</h1>
   <p class="tag" style="font-style:normal;color:var(--acc-ink)">From requirements to working robots.</p>
   <p class="lead"><span class="hl">M.Sc. Intelligent Robotics</span> student at TH Deggendorf who designs, builds and tests autonomous robots: ROS 2 navigation and SLAM, model-based control on real hardware and computer vision. Business-analyst background, so I start from clear requirements and finish with verified results.</p>
-  <ul class="chips"><li>Open to Werkstudent roles</li><li>Nuremberg · Munich</li><li>Up to 20 h/week</li><li>English C2 · German B1</li></ul>
+  <ul class="chips"><li class="on">Open to Werkstudent roles</li><li>Nuremberg · Munich</li><li>Up to 20 h/week</li><li>English C2 · German B1</li></ul>
   <div class="notes">
     <a class="note" href="assets/CV_Melani_Arakkal_Lazar_Robotics_AI.pdf"><small>Robotics · Automation · AI</small><b>CV (PDF)</b><i></i><i></i><i></i></a>
     <a class="note" href="assets/CV_Melani_Arakkal_Lazar_Project_Management.pdf"><small>Technical PM</small><b>CV (PDF)</b><i></i><i></i><i></i></a>
   </div>
+  <canvas id="hmap" width="580" height="340" role="img" aria-label="Animation: a robot maps an unknown grid with LiDAR and follows an A* path to the goal"></canvas>
+  <p class="hcap">LiDAR mapping + A* planning · sim</p>
 </section>
 
 <section class="card live s5" data-c="about work">
@@ -602,6 +610,28 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 <script>
 // filter tabs
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.body.dataset.f=b.dataset.f;scrollTo({top:0,behavior:"smooth"})});
+// hero map
+{const c=document.getElementById("hmap");if(c){const g=c.getContext("2d"),W=29,H=17,S=20,still=matchMedia("(prefers-reduced-motion: reduce)").matches;let m,seen,path,i,t0,pause=0;
+const k=(x,y)=>y*W+x;
+function gen(){for(let tries=0;tries<50;tries++){m=new Uint8Array(W*H);for(let x=0;x<W;x++){m[k(x,0)]=m[k(x,H-1)]=1}for(let y=0;y<H;y++){m[k(0,y)]=m[k(W-1,y)]=1}
+for(let n=0;n<14;n++){const vert=Math.random()<.5,len=3+(Math.random()*6|0),x=2+(Math.random()*(W-4)|0),y=2+(Math.random()*(H-4)|0);for(let j=0;j<len;j++){const a=vert?x:x+j,b=vert?y+j:y;if(a>0&&a<W-1&&b>0&&b<H-1)m[k(a,b)]=1}}
+m[k(1,H-2)]=m[k(2,H-2)]=m[k(W-2,1)]=m[k(W-3,1)]=0;const pr=new Int32Array(W*H).fill(-1),q=[k(1,H-2)];pr[q[0]]=q[0];
+while(q.length){const u=q.shift(),ux=u%W,uy=u/W|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const v=k(ux+dx,uy+dy);if(!m[v]&&pr[v]<0){pr[v]=u;q.push(v)}}}
+const goal=k(W-2,1);if(pr[goal]<0)continue;path=[];for(let u=goal;u!==pr[u];u=pr[u])path.push(u);path.push(k(1,H-2));path.reverse();if(path.length>30)break}
+seen=new Uint8Array(W*H);i=0;t0=performance.now();reveal(path[0])}
+function reveal(u){const ux=u%W+.5,uy=(u/W|0)+.5;for(let a=0;a<48;a++){const an=a/48*Math.PI*2,dx=Math.cos(an),dy=Math.sin(an);for(let r=0;r<6;r+=.25){const x=ux+dx*r|0,y=uy+dy*r|0;if(x<0||y<0||x>=W||y>=H)break;seen[k(x,y)]=1;if(m[k(x,y)])break}}}
+function draw(pos,ang){g.clearRect(0,0,c.width,c.height);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=k(x,y);g.fillStyle=!seen[u]?"#eef1f6":m[u]?"#1a2238":"#ffffff";g.fillRect(x*S,y*S,S-1,S-1)}
+const gx=(W-2)*S+S/2,gy=S+S/2;g.strokeStyle="#22a06b";g.lineWidth=3;g.beginPath();g.arc(gx,gy,6,0,7);g.stroke();
+g.setLineDash([4,5]);g.strokeStyle="rgba(36,87,197,.45)";g.lineWidth=2;g.beginPath();path.forEach((u,j)=>{const X=u%W*S+S/2,Y=(u/W|0)*S+S/2;j?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();g.setLineDash([]);
+g.strokeStyle="#2457c5";g.lineWidth=3;g.beginPath();for(let j=0;j<=Math.min(i,path.length-1);j++){const u=path[j],X=u%W*S+S/2,Y=(u/W|0)*S+S/2;j?g.lineTo(X,Y):g.moveTo(X,Y)}g.lineTo(pos[0],pos[1]);g.stroke();
+g.strokeStyle="rgba(232,72,85,.35)";g.lineWidth=1;for(let a=0;a<24;a++){const an=ang+a/24*Math.PI*2;g.beginPath();g.moveTo(pos[0],pos[1]);g.lineTo(pos[0]+Math.cos(an)*34,pos[1]+Math.sin(an)*34);g.stroke()}
+g.fillStyle="#2457c5";g.beginPath();g.arc(pos[0],pos[1],7,0,7);g.fill();g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();g.moveTo(pos[0],pos[1]);g.lineTo(pos[0]+Math.cos(ang)*7,pos[1]+Math.sin(ang)*7);g.stroke()}
+const cen=u=>[u%W*S+S/2,(u/W|0)*S+S/2];
+gen();if(still){path.forEach(reveal);i=path.length-1;draw(cen(path[i]),0)}else{
+function tick(t){if(pause){if(t>pause){pause=0;gen()}requestAnimationFrame(tick);return}
+const f=(t-t0)/140;i=Math.min(path.length-1,f|0);const a=cen(path[i]),b=cen(path[Math.min(path.length-1,i+1)]),fr=f-(f|0);const pos=[a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr];
+if(i<path.length-1)reveal(path[i+1]);draw(pos,Math.atan2(b[1]-a[1],b[0]-a[0])||0);if(i>=path.length-1)pause=t+1800;requestAnimationFrame(tick)}
+requestAnimationFrame(tick)}}}
 // project dialogs
 {const dlg=document.getElementById("dlg"),inn=document.getElementById("dlgin");
 document.querySelectorAll(".proj").forEach(c=>{const open=()=>{inn.innerHTML=c.querySelector(".det").innerHTML;dlg.showModal()};c.addEventListener("click",e=>{if(e.target.closest("a"))return;open()});c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
