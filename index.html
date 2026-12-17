@@ -162,22 +162,40 @@ dl.pr dt{font:700 14px Montserrat,sans-serif;color:var(--acc-ink)}dl.pr dd{margi
 .game{background:#e7e1fb}
 .ghead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:end;margin-bottom:14px}
 .ghead h2{font-size:clamp(24px,3vw,34px);font-weight:800}
-.ghead p{margin:4px 0 0;max-width:38em}
+.ghead p{margin:4px 0 0;max-width:40em}
+.lv{display:flex;gap:6px}.lv button{border:var(--bd);border-radius:99px;background:#fff;padding:6px 14px;font:700 14px Montserrat,sans-serif;cursor:pointer}
+.lv button[aria-pressed=true]{background:var(--ink);color:#fff}.lv button:disabled{opacity:.45;cursor:not-allowed}
 .gwrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
 @media(max-width:760px){.gwrap{grid-template-columns:minmax(0,1fr)}}
-#gc{width:100%;border:var(--bd);border-radius:14px;background:#1d2242;touch-action:none;display:block}
+.stage{position:relative}
+#gc{width:100%;border:var(--bd);border-radius:14px;background:#141833;touch-action:none;display:block}
 #gc:focus-visible{outline:4px solid var(--butter)}
+.ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,24,51,.78);border-radius:14px;color:#fff;text-align:center;padding:18px}
+.ov[hidden]{display:none}
+.ov .box{max-width:420px}
+.ov h3{font:800 clamp(22px,3vw,32px) Montserrat,sans-serif;margin:0 0 6px}
+.ov p{margin:0 0 14px;color:#d9dcf2}
+.ov .stars{font-size:40px;letter-spacing:6px;color:var(--butter);margin:4px 0 8px}
+.ov .stars i{font-style:normal;color:#4a4f7a}
+.ov .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ov button{border:2px solid #fff;border-radius:99px;padding:9px 18px;font:700 15px Montserrat,sans-serif;cursor:pointer;background:transparent;color:#fff}
+.ov button.pri{background:var(--butter);color:var(--ink);border-color:var(--butter)}
+.ov .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.ov .sum div{background:rgba(255,255,255,.08);border-radius:10px;padding:8px}.ov .sum b{display:block;font:800 22px Montserrat,sans-serif}.ov .sum span{font-size:12px;color:#c4c8e6}
 .side{display:flex;flex-direction:column;gap:12px}
 .hud{background:#fff;border:var(--bd);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.hud div b{display:block;font:800 24px Montserrat,sans-serif}.hud div span{font-size:12.5px;color:var(--mute)}
+.hud div b{display:block;font:800 22px Montserrat,sans-serif}.hud div span{font-size:12.5px;color:var(--mute)}
+.bat{grid-column:1/-1}.bat i{display:block;height:12px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:4px;background:#eee}
+.bat i u{display:block;height:100%;background:#3fbf6f;transition:width .15s}
 .pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center}
 .pad button{border:var(--bd);background:#fff;border-radius:12px;font:800 20px Montserrat,sans-serif;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
 .pad button:active{transform:translateY(2px);box-shadow:none}
 .pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
 .gbtn{display:flex;flex-wrap:wrap;gap:8px}
 .gbtn button{flex:1 1 auto;border:var(--bd);border-radius:99px;padding:8px 12px;font:700 14px Montserrat,sans-serif;cursor:pointer;background:#fff;white-space:nowrap}
-.gbtn button.pri{background:var(--ink);color:#fff}
-.gmsg{min-height:3em;font-weight:600;margin:0;font-size:15px}
+.gmsg{min-height:3em;font-weight:600;margin:0;font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
 .steps li{border:1.5px solid var(--ink);border-radius:14px;padding:12px;background:#fff;counter-increment:s}
@@ -461,16 +479,24 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 
 <section class="card game s12" data-c="play" id="play">
   <div class="ghead">
-    <div><p class="lbl">Play · 60 seconds</p><h2>You are the robot. No map, just LiDAR.</h2>
-    <p>Like my maze robot, you only see what your sensor sees. Find the yellow goal, then see how your route compares with A*.</p></div>
+    <div><p class="lbl">Play · 3 levels</p><h2>You are the robot. No map, just LiDAR.</h2>
+    <p>Like my maze robot, you only see what the sensor sees. Reach the yellow goal before the battery runs out, then compare your route with A*.</p></div>
+    <div class="lv" role="group" aria-label="Level"><button data-l="0" aria-pressed="true">Level 1</button><button data-l="1" aria-pressed="false">Level 2</button><button data-l="2" aria-pressed="false">Level 3</button></div>
   </div>
   <div class="gwrap">
-    <canvas id="gc" tabindex="0" aria-label="Maze game. Use arrow keys or W A S D to drive the robot." width="840" height="520"></canvas>
+    <div>
+      <div class="stage">
+        <canvas id="gc" tabindex="0" aria-label="Maze game. Use arrow keys or W A S D to drive the robot." width="840" height="504"></canvas>
+        <div class="ov" id="ov"><div class="box" id="ovb"></div></div>
+      </div>
+      <div class="legend"><span style="--c:#fffcf3">mapped floor</span><span style="--c:#6b4ce6">mapped wall</span><span style="--c:#f7dc86">your trail</span><span style="--c:#4f8cff">A* route</span><span style="--c:#ff6b6b">LiDAR rays</span></div>
+    </div>
     <div class="side">
-      <div class="hud"><div><b id="hs">0</b><span>your steps</span></div><div><b id="ht">0.0</b><span>seconds</span></div><div><b id="hm">0%</b><span>map explored</span></div><div><b id="hb">–</b><span>best score</span></div></div>
+      <div class="hud"><div><b id="hs">0</b><span>steps</span></div><div><b id="ht">0.0</b><span>seconds</span></div><div><b id="hm">0%</b><span>map explored</span></div><div><b id="hb">–</b><span>best (this level)</span></div>
+        <div class="bat"><span style="font-size:12.5px;color:var(--mute)">battery <b id="hbat" style="font-size:12.5px;display:inline">100%</b></span><i><u id="bat" style="width:100%"></u></i></div></div>
       <div class="pad" aria-label="Direction buttons"><button class="u" data-d="0,-1" aria-label="Up">↑</button><button class="l" data-d="-1,0" aria-label="Left">←</button><button class="d" data-d="0,1" aria-label="Down">↓</button><button class="r" data-d="1,0" aria-label="Right">→</button></div>
-      <p class="gmsg" id="gm" aria-live="polite">Click the maze, then drive with arrow keys or WASD. On a phone, swipe or use the buttons.</p>
-      <div class="gbtn"><button class="pri" id="gnew">New maze</button><button id="gai">Let A* solve it</button></div>
+      <p class="gmsg" id="gm" aria-live="polite">Arrow keys or WASD to drive. On a phone, swipe on the maze or use the buttons.</p>
+      <div class="gbtn"><button id="gnew">New maze</button><button id="gai">Watch A*</button><button id="gsnd" aria-pressed="true">Sound on</button></div>
     </div>
   </div>
 </section>
@@ -621,45 +647,74 @@ dlg.querySelector(".x").onclick=()=>dlg.close();dlg.addEventListener("click",e=>
 // bars
 {const rows=[["Grid A*",1.42],["DWA",.28],["TD3 (RL)",.08],["Graph A* (mine)",.04]];const el=document.getElementById("bars");if(el)el.innerHTML=rows.map(([n,v])=>`<div class="bar${n.includes("mine")?" me":""}"><span>${n}</span><i style="width:${Math.max(v/1.42*100,2)}%"></i><em>${v.toFixed(2)} s</em></div>`).join("");}
 // game
-{const cv=document.getElementById("gc"),g=cv.getContext("2d"),C=21,R=13,cs=40,LID=3.2;
-const $=id=>document.getElementById(id),msg=$("gm");let W,seen,trail,pos,goal,steps,t0,timer,done,auto,gseen,best=+localStorage.getItem("mal_best")||0;
-const k=(x,y)=>y*C+x;if(best)$("hb").textContent=best+"%";
-function maze(){W=Array(C*R).fill(1);const st=[[1,1]];W[k(1,1)]=0;while(st.length){const[x,y]=st[st.length-1];const n=[[2,0],[-2,0],[0,2],[0,-2]].map(([a,b])=>[x+a,y+b,a,b]).filter(([a,b])=>a>0&&b>0&&a<C-1&&b<R-1&&W[k(a,b)]);if(!n.length){st.pop();continue}const[a,b,dx,dy]=n[Math.random()*n.length|0];W[k(x+dx/2,y+dy/2)]=0;W[k(a,b)]=0;st.push([a,b])}
-for(let i=0;i<14;i++){const x=1+(Math.random()*(C-2)|0),y=1+(Math.random()*(R-2)|0);if((x+y)%2&&x%2!==y%2)W[k(x,y)]=0}}
+{const cv=document.getElementById("gc"),g=cv.getContext("2d"),$=id=>document.getElementById(id),ov=$("ov"),ovb=$("ovb"),msg=$("gm");
+const LV=[{C:15,R:9,loops:5,name:"Level 1"},{C:21,R:13,loops:12,name:"Level 2"},{C:27,R:15,loops:20,name:"Level 3"}],LID=3.6;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lvl=0,C,R,s,W,seen,trail,pos,vis,ang=0,tAng=0,steps,t0,timer,state,bat,batMax,opt,shake=0,rp=0,demo=null,snd=store.get("mal_snd",true),ac=null;
+let unlocked=store.get("mal_unl",0),best=store.get("mal_best2",[0,0,0]);
+const k=(x,y)=>y*C+x,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function beep(f,d,type,v){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),q=ac.createGain();o.type=type||"sine";o.frequency.value=f;q.gain.setValueAtTime(v||.05,ac.currentTime);q.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(q);q.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function maze(){const L=LV[lvl];C=L.C;R=L.R;W=Array(C*R).fill(1);const st=[[1,1]];W[k(1,1)]=0;
+while(st.length){const[x,y]=st[st.length-1];const n=[[2,0],[-2,0],[0,2],[0,-2]].map(([a,b])=>[x+a,y+b,a,b]).filter(([a,b])=>a>0&&b>0&&a<C-1&&b<R-1&&W[k(a,b)]);if(!n.length){st.pop();continue}const[a,b,dx,dy]=n[Math.random()*n.length|0];W[k(x+dx/2,y+dy/2)]=0;W[k(a,b)]=0;st.push([a,b])}
+let n=0;for(let i=0;i<400&&n<L.loops;i++){const x=1+(Math.random()*(C-2)|0),y=1+(Math.random()*(R-2)|0);if(W[k(x,y)]&&((x%2===0&&y%2===1)||(x%2===1&&y%2===0))){W[k(x,y)]=0;n++}}}
+function size(){const dpr=Math.min(2,devicePixelRatio||1);s=Math.floor(840/C);cv.width=C*s*dpr;cv.height=R*s*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
 function los(x0,y0,x1,y1){let dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx+dy,x=x0,y=y0;while(!(x===x1&&y===y1)){if(!(x===x0&&y===y0)&&W[k(x,y)])return false;const e2=2*e;if(e2>=dy){e+=dy;x+=sx}if(e2<=dx){e+=dx;y+=sy}}return true}
-function scan(){const[px,py]=pos;for(let y=Math.max(0,py-4);y<=Math.min(R-1,py+4);y++)for(let x=Math.max(0,px-4);x<=Math.min(C-1,px+4);x++)if(Math.hypot(x-px,y-py)<=LID&&los(px,py,x,y))seen[k(x,y)]=1;
-if(!gseen&&seen[k(...goal)]){gseen=1;say("📷 Camera: yellow goal detected! Go go go.")}
-const free=W.filter(v=>!v).length,s=W.reduce((a,v,i)=>a+(!v&&seen[i]?1:0),0);$("hm").textContent=Math.round(s/free*100)+"%"}
-function astar(){const h=(x,y)=>Math.abs(x-goal[0])+Math.abs(y-goal[1]),gs=new Map([[k(...pos0),0]]),from=new Map(),open=[[h(...pos0),...pos0]],cl=new Set();
-while(open.length){let bi=0;for(let i=1;i<open.length;i++)if(open[i][0]<open[bi][0])bi=i;const[,x,y]=open.splice(bi,1)[0],kk=k(x,y);if(cl.has(kk))continue;cl.add(kk);if(x===goal[0]&&y===goal[1])break;
-for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy,nk=k(a,b);if(W[nk])continue;const ng=gs.get(kk)+1;if(ng<(gs.get(nk)??1e9)){gs.set(nk,ng);from.set(nk,[x,y]);open.push([ng+h(a,b),a,b])}}}
-const p=[goal];let c=goal;while(from.has(k(...c))){c=from.get(k(...c));p.unshift(c)}return p}
-let pos0,apath=null,aprog=0;
+let gseen=0;
+function scan(){const[px,py]=pos,r=Math.ceil(LID);for(let y=Math.max(0,py-r);y<=Math.min(R-1,py+r);y++)for(let x=Math.max(0,px-r);x<=Math.min(C-1,px+r);x++)if(Math.hypot(x-px,y-py)<=LID&&los(px,py,x,y))seen[k(x,y)]=1;
+if(!gseen&&seen[k(C-2,R-2)]){gseen=1;say("Camera: yellow goal detected. Go!");beep(880,.12,"triangle",.06);setTimeout(()=>beep(1175,.15,"triangle",.06),110)}
+let f=0,sn=0;for(let i=0;i<W.length;i++)if(!W[i]){f++;if(seen[i])sn++}$("hm").textContent=Math.round(sn/f*100)+"%"}
+function astar(a,b){const h=(x,y)=>Math.abs(x-b[0])+Math.abs(y-b[1]),gs=new Map([[k(...a),0]]),from=new Map(),open=[[h(...a),...a]],cl=new Set();
+while(open.length){let bi=0;for(let i=1;i<open.length;i++)if(open[i][0]<open[bi][0])bi=i;const[,x,y]=open.splice(bi,1)[0],kk=k(x,y);if(cl.has(kk))continue;cl.add(kk);if(x===b[0]&&y===b[1])break;
+for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,nk=k(nx,ny);if(W[nk])continue;const ng=gs.get(kk)+1;if(ng<(gs.get(nk)??1e9)){gs.set(nk,ng);from.set(nk,[x,y]);open.push([ng+h(nx,ny),nx,ny])}}}
+const p=[b];let c=b;while(from.has(k(...c))){c=from.get(k(...c));p.unshift(c)}return p}
 function say(t){msg.textContent=t}
-function reset(){maze();pos=[1,1];pos0=[1,1];goal=[C-2,R-2];seen=new Uint8Array(C*R);trail=[];steps=0;t0=0;done=0;gseen=0;apath=null;clearInterval(timer);clearInterval(auto);$("hs").textContent=0;$("ht").textContent="0.0";scan();draw();say("Click the maze, then drive with arrow keys or WASD. On a phone, swipe or use the buttons.")}
-function move(dx,dy){if(done||auto&&apath)return;const x=pos[0]+dx,y=pos[1]+dy;if(W[k(x,y)]){bump=6;draw();return}
+function hud(){$("hs").textContent=steps;const p=Math.max(0,Math.round(bat/batMax*100));$("hbat").textContent=p+"%";const b=$("bat");b.style.width=p+"%";b.style.background=p>40?"#3fbf6f":p>15?"#f5b83d":"#e5484d";$("hb").textContent=best[lvl]?best[lvl]+"%":"–"}
+function lvButtons(){document.querySelectorAll(".lv button").forEach(b=>{const i=+b.dataset.l;b.disabled=i>unlocked;b.setAttribute("aria-pressed",i===lvl);b.title=i>unlocked?"Finish the level before to unlock":""})}
+function show(html){ovb.innerHTML=html;ov.hidden=false;ovb.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a))}
+function act(a){if(a==="start"){ov.hidden=true;state="play";cv.focus();say("Drive! Arrow keys or WASD.")}else if(a==="retry"){reset(false)}else if(a==="new"){reset(true)}else if(a==="next"){lvl=Math.min(2,lvl+1);reset(true)}else if(a==="replay"){replay()}}
+let mz=null;
+function reset(fresh){clearInterval(timer);clearInterval(demo);demo=null;if(fresh||!mz){maze();mz=W.slice()}else W=mz.slice();size();
+pos=[1,1];vis=[1,1];ang=tAng=0;seen=new Uint8Array(C*R);trail=[[1,1]];steps=0;t0=0;gseen=0;rp=0;state="ready";opt=astar([1,1],[C-2,R-2]);batMax=Math.max(14,Math.ceil((opt.length-1)*1.9));bat=batMax;
+$("ht").textContent="0.0";scan();hud();lvButtons();
+show(`<h3>${LV[lvl].name} · ${C}×${R} maze</h3><p>You start top left with no map. The goal is somewhere in the dark. Battery: <b>${batMax} moves</b>.</p><div class="row2"><button class="pri" data-a="start">Start</button></div>`)}
+function move(dx,dy){if(state==="ready"){act("start")}if(state!=="play")return;if(Math.hypot(vis[0]-pos[0],vis[1]-pos[1])>.45)return;
 if(!t0){t0=performance.now();timer=setInterval(()=>$("ht").textContent=((performance.now()-t0)/1000).toFixed(1),100)}
-trail.push(pos);pos=[x,y];steps++;$("hs").textContent=steps;scan();draw();if(x===goal[0]&&y===goal[1])win()}
-let bump=0;
-function win(){done=1;clearInterval(timer);const p=astar(),L=p.length-1,sc=Math.min(100,Math.round(L/steps*100));seen.fill(1);apath=p;aprog=p.length;draw();
-if(sc>best){best=sc;localStorage.setItem("mal_best",sc);$("hb").textContent=sc+"%"}
-say(`Goal! You: ${steps} steps, A*: ${L} steps → score ${sc}%. `+(sc>=90?"Planner-level. Hire this robot 🏆":sc>=65?"Solid exploring! The blue line is the A* route.":"Mazes are hard without a map. That's why I use SLAM + A*."))}
-function solve(){reset();done=1;seen.fill(1);apath=astar();aprog=0;clearInterval(auto);say("A* with the full map: shortest route, no wrong turns.");auto=setInterval(()=>{aprog++;if(aprog<apath.length){pos=apath[aprog];}draw();if(aprog>=apath.length){clearInterval(auto);auto=0;say(`A* needed ${apath.length-1} steps. Now try to match it yourself: press New maze.`)}},70)}
-function draw(){const w=cv.width,h=cv.height,s=Math.min(w/C,h/R);g.fillStyle="#1d2242";g.fillRect(0,0,w,h);
-for(let y=0;y<R;y++)for(let x=0;x<C;x++){const i=k(x,y);if(!seen[i])continue;g.fillStyle=W[i]?"#6b4ce6":"#fffcf3";g.fillRect(x*s,y*s,s+.5,s+.5)}
-// lidar rays
-if(!done){g.save();g.globalAlpha=.18;g.fillStyle="#f7dc86";g.beginPath();g.arc((pos[0]+.5)*s,(pos[1]+.5)*s,LID*s,0,7);g.fill();g.restore()}
-g.fillStyle="#f7dc86";for(const[x,y]of trail){g.beginPath();g.arc((x+.5)*s,(y+.5)*s,s*.12,0,7);g.fill()}
-if(apath){g.strokeStyle="#2563c9";g.lineWidth=s*.22;g.lineCap=g.lineJoin="round";g.beginPath();apath.slice(0,Math.max(1,aprog)).forEach(([x,y],j)=>g[j?"lineTo":"moveTo"]((x+.5)*s,(y+.5)*s));g.stroke()}
-if(seen[k(...goal)]){const[gx,gy]=goal;g.fillStyle="#f7dc86";g.strokeStyle="#1d2242";g.lineWidth=3;g.beginPath();g.arc((gx+.5)*s,(gy+.5)*s,s*.36,0,7);g.fill();g.stroke();g.fillStyle="#1d2242";g.font=`800 ${s*.4}px Montserrat,sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText("★",(gx+.5)*s,(gy+.52)*s)}
-const[rx,ry]=pos,cx=(rx+.5)*s+(bump?(bump%2?3:-3):0),cy=(ry+.5)*s;g.fillStyle="#1d2242";g.strokeStyle="#fff";g.lineWidth=3;g.beginPath();g.arc(cx,cy,s*.38,0,7);g.fill();g.stroke();g.fillStyle="#e5484d";g.beginPath();g.arc(cx,cy,s*.14,0,7);g.fill();
-if(bump){bump--;requestAnimationFrame(draw)}}
+tAng=Math.atan2(dy,dx);const x=pos[0]+dx,y=pos[1]+dy;
+if(W[k(x,y)]){shake=10;bat--;beep(140,.12,"square",.04);say("Bump! Walls cost battery too.")}
+else{pos=[x,y];trail.push(pos);steps++;bat--;beep(520+Math.random()*60,.04,"sine",.025);scan()}
+hud();if(pos[0]===C-2&&pos[1]===R-2)return win();if(bat<=0)fail()}
+function stars(e){return e>=.9?3:e>=.7?2:1}
+function win(){state="win";clearInterval(timer);const L=opt.length-1,eff=Math.min(1,L/steps),sc=Math.round(eff*100),st=stars(eff),tm=((performance.now()-t0)/1000).toFixed(1);
+if(sc>best[lvl]){best[lvl]=sc;store.set("mal_best2",best)}if(lvl<2&&unlocked<lvl+1){unlocked=lvl+1;store.set("mal_unl",unlocked)}hud();lvButtons();
+[660,880,1320].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.07),i*120));
+const line=st===3?"Planner-level route. That's how my graph A* behaves.":st===2?"Solid exploring! Watch the replay to see where A* saves steps.":"You found it! Without a map, wrong turns are normal. That's why robots use SLAM.";
+show(`<h3>Goal reached!</h3><div class="stars" aria-label="${st} of 3 stars">${"★".repeat(st)}<i>${"★".repeat(3-st)}</i></div><div class="sum"><div><b>${steps}</b><span>your steps</span></div><div><b>${L}</b><span>A* steps</span></div><div><b>${tm}s</b><span>time</span></div></div><p>${line}</p><div class="row2"><button data-a="replay">Replay vs A*</button>${lvl<2?'<button class="pri" data-a="next">Next level →</button>':'<button class="pri" data-a="new">New maze</button>'}</div>`);say(`Score ${sc}%: ${steps} steps vs A* ${L}.`)}
+function fail(){state="fail";clearInterval(timer);beep(220,.3,"sawtooth",.04);setTimeout(()=>beep(150,.4,"sawtooth",.04),200);
+show(`<h3>Battery empty</h3><p>Real robots plan before they drive. Try the same maze again, or watch A* do it.</p><div class="row2"><button class="pri" data-a="retry">Try again</button><button data-a="replay">Show A* route</button></div>`)}
+function replay(){ov.hidden=true;state="replay";seen.fill(1);rp=0;say("Yellow: your route. Blue: A* with the full map.");const n=Math.max(trail.length,opt.length);clearInterval(demo);demo=setInterval(()=>{rp++;if(rp>=n){clearInterval(demo);demo=null;say("Replay done. Press New maze or pick a level.")}},still?1:45)}
+function watch(){reset(false);ov.hidden=true;state="demo";seen.fill(1);let i=0;say("A* with the full map: shortest route, no wrong turns.");$("hm").textContent="100%";demo=setInterval(()=>{i++;if(i<opt.length){tAng=Math.atan2(opt[i][1]-pos[1],opt[i][0]-pos[0]);pos=opt[i];trail.push(pos);steps=i;hud()}else{clearInterval(demo);demo=null;say(`A* needed ${opt.length-1} steps. Your turn: press New maze.`)}},still?20:110)}
+function poly(p,n,col,w){if(n<2)return;g.strokeStyle=col;g.lineWidth=w;g.lineCap=g.lineJoin="round";g.beginPath();for(let i=0;i<Math.min(n,p.length);i++){const[x,y]=p[i];g[i?"lineTo":"moveTo"]((x+.5)*s,(y+.5)*s)}g.stroke()}
+function frame(t){const a=still?1:.3;vis[0]+=(pos[0]-vis[0])*a;vis[1]+=(pos[1]-vis[1])*a;let d=tAng-ang;d=Math.atan2(Math.sin(d),Math.cos(d));ang+=d*a;
+const w=C*s,h=R*s;g.fillStyle="#141833";g.fillRect(0,0,w,h);g.fillStyle="rgba(255,255,255,.05)";for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(!seen[k(x,y)])g.fillRect((x+.5)*s-1,(y+.5)*s-1,2,2);
+for(let y=0;y<R;y++)for(let x=0;x<C;x++){const i=k(x,y);if(!seen[i])continue;if(W[i]){g.fillStyle="#6b4ce6";g.fillRect(x*s,y*s,s+.5,s+.5);g.fillStyle="rgba(255,255,255,.12)";g.fillRect(x*s,y*s,s,3)}else{g.fillStyle="#fffcf3";g.fillRect(x*s,y*s,s+.5,s+.5);g.strokeStyle="rgba(29,34,66,.06)";g.strokeRect(x*s+.5,y*s+.5,s-1,s-1)}}
+if(state==="replay"){poly(trail,rp,"#f5c542",s*.2);poly(opt,rp,"#4f8cff",s*.2)}else if(state==="demo"){poly(trail,trail.length,"#4f8cff",s*.2)}else{g.fillStyle="#f5c542";for(const[x,y]of trail){g.beginPath();g.arc((x+.5)*s,(y+.5)*s,s*.1,0,7);g.fill()}}
+if(seen[k(C-2,R-2)]){const gx=(C-1.5)*s,gy=(R-1.5)*s,p=1+Math.sin(t/250)*.08;g.fillStyle="rgba(247,220,134,.35)";g.beginPath();g.arc(gx,gy,s*.48*p,0,7);g.fill();g.fillStyle="#f7dc86";g.strokeStyle="#1d2242";g.lineWidth=2.5;g.beginPath();g.arc(gx,gy,s*.32,0,7);g.fill();g.stroke();g.fillStyle="#1d2242";g.font=`800 ${s*.36}px Montserrat,sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText("★",gx,gy+1)}
+const cx=(vis[0]+.5)*s+(shake?(shake%2?3:-3):0),cy=(vis[1]+.5)*s;if(shake)shake--;
+if(state==="play"||state==="ready"){const N=56;g.lineWidth=1;for(let i=0;i<N;i++){const a2=i/N*Math.PI*2,dx=Math.cos(a2),dy=Math.sin(a2);let r=0,hit=false;while(r<LID){r+=.08;const X=Math.floor(vis[0]+.5+dx*r),Y=Math.floor(vis[1]+.5+dy*r);if(X<0||Y<0||X>=C||Y>=R||W[k(X,Y)]){hit=true;break}}
+g.strokeStyle="rgba(255,107,107,.22)";g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+dx*r*s,cy+dy*r*s);g.stroke();if(hit){g.fillStyle="#ff6b6b";g.fillRect(cx+dx*r*s-1.5,cy+dy*r*s-1.5,3,3)}}
+const sw=t/400;g.strokeStyle="rgba(255,107,107,.75)";g.lineWidth=2;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(sw)*LID*s*.9,cy+Math.sin(sw)*LID*s*.9);g.stroke()}
+g.save();g.translate(cx,cy);g.rotate(ang);const rr=s*.36;g.fillStyle="#1d2242";g.strokeStyle="#fff";g.lineWidth=2.5;g.beginPath();g.arc(0,0,rr,0,7);g.fill();g.stroke();
+g.fillStyle="#6b4ce6";g.fillRect(-rr*.55,-rr*1.02,rr*.9,rr*.28);g.fillRect(-rr*.55,rr*.74,rr*.9,rr*.28);g.fillStyle="#f7dc86";g.beginPath();g.moveTo(rr*.95,0);g.lineTo(rr*.45,-rr*.3);g.lineTo(rr*.45,rr*.3);g.closePath();g.fill();g.fillStyle="#ff6b6b";g.beginPath();g.arc(-rr*.1,0,rr*.26,0,7);g.fill();g.restore();
+requestAnimationFrame(frame)}
 const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
-cv.addEventListener("keydown",e=>{const d=dirs[e.key];if(d){e.preventDefault();move(...d)}});
-cv.addEventListener("pointerdown",e=>{cv.focus();sx=e.clientX;sy=e.clientY});let sx=0,sy=0;
+cv.addEventListener("keydown",e=>{const d=dirs[e.key];if(d){e.preventDefault();move(...d)}else if(e.key==="Enter"&&state==="ready"){e.preventDefault();act("start")}});
+let sx=0,sy=0;cv.addEventListener("pointerdown",e=>{cv.focus();sx=e.clientX;sy=e.clientY});
 cv.addEventListener("pointerup",e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;Math.abs(dx)>Math.abs(dy)?move(Math.sign(dx),0):move(0,Math.sign(dy))});
 document.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>move(...b.dataset.d.split(",").map(Number)));
-$("gnew").onclick=()=>{reset();cv.focus()};$("gai").onclick=solve;reset();}
+document.querySelectorAll(".lv button").forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(i>unlocked)return;lvl=i;reset(true)});
+$("gnew").onclick=()=>reset(true);$("gai").onclick=watch;
+const sb=$("gsnd");const sl=()=>{sb.textContent=snd?"Sound on":"Sound off";sb.setAttribute("aria-pressed",snd)};sl();sb.onclick=()=>{snd=!snd;store.set("mal_snd",snd);sl()};
+reset(true);requestAnimationFrame(frame);}
 </script>
 </body>
 </html>
