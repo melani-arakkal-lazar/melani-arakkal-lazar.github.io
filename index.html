@@ -8,7 +8,7 @@
 <meta name="description" content="Melani Arakkal Lazar: M.Sc. Intelligent Robotics student in Nuremberg, open to roles in Nuremberg and Munich. ROS 2, control engineering on robot hardware, computer vision. Open to Werkstudent roles in robotics, automation and AI software.">
 <meta property="og:title" content="Melani Arakkal Lazar · Robotics &amp; Automation Engineer">
 <meta property="og:description" content="ROS 2 navigation and SLAM, control on real hardware, computer vision. Projects, lab demo videos, an interactive LiDAR demo and CV.">
-<meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image-v6.png">
+<meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image-v7.png">
 <link rel="alternate" hreflang="en" href="https://melani-arakkal-lazar.github.io/">
 <link rel="alternate" hreflang="de" href="https://melani-arakkal-lazar.github.io/de/">
 <meta property="og:url" content="https://melani-arakkal-lazar.github.io/">
@@ -49,9 +49,9 @@ nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:14px
 @media(max-width:860px){.s7,.s5,.s6,.s8,.s4{grid-column:span 12}}
 body[data-f=about] [data-c]:not([data-c~=about]),body[data-f=work] [data-c]:not([data-c~=work]),body[data-f=play] [data-c]:not([data-c~=play]){display:none}
 /* hero */
-.hero{min-height:260px;padding-right:clamp(18px,28%,320px)}
-@media(min-width:861px){.hero{padding-right:340px}}
-.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:4px 0 10px}
+.hero{display:flex;flex-direction:column;justify-content:center}
+
+.hero h1{font-size:clamp(34px,4.2vw,50px);font-weight:800;margin:4px 0 10px}
 .hero h1 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out 1s 2}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
 .tag{font:italic 700 clamp(18px,2.2vw,24px) Montserrat,sans-serif;margin:0 0 16px}
@@ -60,10 +60,8 @@ body[data-f=about] [data-c]:not([data-c~=about]),body[data-f=work] [data-c]:not(
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chips li.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#22a06b;margin-right:7px;box-shadow:0 0 0 3px rgba(34,160,107,.18);vertical-align:1px}
 .chips li{border:1px solid #cfd5df;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--paper)}
-#hmap{position:absolute;right:28px;top:196px;width:290px;height:178px;border:1px solid #cfd5df;border-radius:12px;background:#f1f3f7}
 .hcap{position:absolute;right:28px;top:380px;width:290px;margin:0;font:500 11px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-align:right}
-@media(min-width:861px){.hero{min-height:418px}}
-@media(max-width:860px){#hmap,.hcap{position:static;width:100%;max-width:420px;margin-top:16px}#hmap{height:auto;aspect-ratio:29/17}.hcap{text-align:left;margin-top:6px}}
+
 .notes{position:absolute;right:28px;top:28px;display:flex;gap:6px}
 .note{display:block;width:142px;background:#fff;border:var(--bd);border-radius:12px;padding:20px 14px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05);transition:transform .2s;position:relative}
 .note+.note{background:#fff}
@@ -257,14 +255,23 @@ a{color:var(--acc-ink)}
 .ov{background:rgba(20,22,26,.82)}
 /* full-width hero map */
 .hero{overflow:hidden;isolation:isolate}
-#hmap{position:absolute!important;inset:0 0 0 calc(100% - 310px)!important;width:310px!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;z-index:-1;aspect-ratio:auto!important;
- -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}
+
 .hcap{position:absolute!important;left:30px!important;right:auto!important;bottom:12px!important;top:auto!important;width:auto!important;margin:0!important;color:#8a8f98;text-align:left!important}
-@media(min-width:861px){.hero{min-height:400px}}
-@media(max-width:860px){#hmap{inset:auto 0 0 0!important;width:100%!important;height:140px!important;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15) 55%,#000);mask-image:linear-gradient(180deg,transparent,#000 35%)}.hero{padding-bottom:150px}.hcap{left:22px;text-align:left!important}}
+
+}
 .hero h1{text-shadow:0 2px 20px rgba(29,31,35,.9)}
 .live::after,.map::after{display:none}
 @media(max-width:860px){.hcap{display:none}}
+
+/* rviz viewport card */
+.viz{padding:0;overflow:hidden;display:flex;flex-direction:column;background:#202328}
+.viz::after{display:none}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid #3a3e46;font:500 12px "JetBrains Mono",ui-monospace,monospace;color:#a7abb3;background:#2b2e34}
+.vbar i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4b4f57;margin-right:5px}
+.vbar b{font-weight:600;color:#ececec}
+.viz canvas{display:block;width:100%;flex:1;min-height:300px;background:#1b1d21}
+.vleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:9px 14px;border-top:1px solid #3a3e46;font:500 11.5px "JetBrains Mono",ui-monospace,monospace;color:#a7abb3}
+.vleg span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 </style>
 </head>
 <body data-f="all">
@@ -284,14 +291,18 @@ a{color:var(--acc-ink)}
 
 <main class="grid" id="top">
 
-<section class="card hero s12" data-c="about work">
+<section class="card hero s7" data-c="about work">
   <p class="lbl">Robotics · Automation · AI · Technical project management</p>
   <h1>Melani Arakkal Lazar</h1>
   <p class="tag" style="font-style:normal;color:var(--acc-ink)">From requirements to working robots.</p>
   <p class="lead"><span class="hl">M.Sc. Intelligent Robotics</span> student at TH Deggendorf who designs, builds and tests autonomous robots: ROS 2 navigation and SLAM, model-based control on real hardware and computer vision. Business-analyst background, so I start from clear requirements and finish with verified results.</p>
   <ul class="chips"><li class="on">Open to Werkstudent roles</li><li>Nuremberg · Munich</li><li>Up to 20 h/week</li><li>English C2 · German B1</li></ul>
-  <canvas id="hmap" width="580" height="340" role="img" aria-label="Animation: a robot maps an unknown grid with LiDAR and follows an A* path to the goal"></canvas>
-  <p class="hcap">/map · /scan · /plan · simulated</p>
+</section>
+
+<section class="card viz s5" data-c="about work" aria-label="Simulation: mapping + path planning">
+  <div class="vbar"><span><i></i><i></i><i></i> <b>rviz2</b> · /map /scan /plan</span><span>Simulation</span></div>
+  <canvas id="hmap" role="img" aria-label="Animation: a robot maps an unknown grid with LiDAR and follows an A* path to the goal"></canvas>
+  <p class="vleg"><span style="--c:#0b0c0e;outline:1px solid #555">wall</span><span style="--c:rgba(205,205,205,.35)">free</span><span style="--c:#ff3b30">LiDAR scan</span><span style="--c:#7ccf6b">A* path</span><span style="--c:#d45fd4">goal</span></p>
 </section>
 
 <section class="card live s5" data-c="about work">
@@ -653,14 +664,14 @@ a{color:var(--acc-ink)}
 // filter tabs
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.body.dataset.f=b.dataset.f;scrollTo({top:0,behavior:"smooth"})});
 // hero map
-{const c=document.getElementById("hmap");if(c){const g=c.getContext("2d"),S=16,still=matchMedia("(prefers-reduced-motion: reduce)").matches;let W,H,m,seen,path,i,t0,pause=0,dpr;
+{const c=document.getElementById("hmap");if(c){const g=c.getContext("2d"),S=18,still=matchMedia("(prefers-reduced-motion: reduce)").matches;let W,H,m,seen,path,i,t0,pause=0,dpr;
 const k=(x,y)=>y*W+x;
 function size(){dpr=Math.min(2,devicePixelRatio||1);const r=c.getBoundingClientRect();c.width=r.width*dpr;c.height=r.height*dpr;W=Math.max(12,Math.floor(r.width/S));H=Math.max(8,Math.floor(r.height/S))}
 function gen(){size();for(let tries=0;tries<60;tries++){m=new Uint8Array(W*H);for(let x=0;x<W;x++){m[k(x,0)]=m[k(x,H-1)]=1}for(let y=0;y<H;y++){m[k(0,y)]=m[k(W-1,y)]=1}
 const n=Math.round(W*H/22);for(let q=0;q<n;q++){const vert=Math.random()<.5,len=3+(Math.random()*6|0),x=2+(Math.random()*(W-4)|0),y=2+(Math.random()*(H-4)|0);for(let j=0;j<len;j++){const a=vert?x:x+j,b=vert?y+j:y;if(a>0&&a<W-1&&b>0&&b<H-1)m[k(a,b)]=1}}
-const sx=Math.max(2,Math.floor(W*.2)),s=k(sx,2),goal=k(W-2,H-2);m[s]=m[goal]=0;const pr=new Int32Array(W*H).fill(-1),q=[s];pr[s]=s;
+const s=k(1,1),goal=k(W-2,H-2);m[s]=m[goal]=0;const pr=new Int32Array(W*H).fill(-1),q=[s];pr[s]=s;
 while(q.length){const u=q.shift(),ux=u%W,uy=u/W|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const v=k(ux+dx,uy+dy);if(!m[v]&&pr[v]<0){pr[v]=u;q.push(v)}}}
-if(pr[goal]<0)continue;path=[];for(let u=goal;u!==pr[u];u=pr[u])path.push(u);path.push(s);path.reverse();if(path.length>W*.6)break}
+if(pr[goal]<0)continue;path=[];for(let u=goal;u!==pr[u];u=pr[u])path.push(u);path.push(s);path.reverse();if(path.length>(W+H)*.9)break}
 seen=new Uint8Array(W*H);i=0;t0=performance.now();reveal(path[0])}
 function reveal(u){const ux=u%W+.5,uy=(u/W|0)+.5;for(let a=0;a<64;a++){const an=a/64*Math.PI*2,dx=Math.cos(an),dy=Math.sin(an);for(let r=0;r<7;r+=.25){const x=ux+dx*r|0,y=uy+dy*r|0;if(x<0||y<0||x>=W||y>=H)break;seen[k(x,y)]=1;if(m[k(x,y)])break}}}
 const cen=u=>[(u%W)*S+S/2,(u/W|0)*S+S/2];
