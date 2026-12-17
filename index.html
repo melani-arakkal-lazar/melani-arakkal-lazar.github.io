@@ -246,7 +246,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 <section class="card live s5" data-c="about">
   <video src="assets/melani-live.mp4" poster="assets/melani-live.jpg" autoplay muted loop playsinline aria-label="Short clip of Melani smiling on a snowy day"></video>
   <span class="badge">Live</span>
-  <span class="cap">First snow in Germany, still smiling ❄</span>
+  <span class="cap">Snow day in Germany ❄</span>
 </section>
 
 <section class="card s7 facts" data-c="about work">
@@ -605,7 +605,7 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.que
 // robot eyes + facts
 {const p=[document.getElementById("p1"),document.getElementById("p2")],bot=document.getElementById("bot"),say=document.getElementById("say");
 addEventListener("pointermove",e=>{const r=bot.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.45,a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(4,Math.hypot(e.clientX-cx,e.clientY-cy)/40);p[0].setAttribute("cx",66+Math.cos(a)*d);p[0].setAttribute("cy",72+Math.sin(a)*d);p[1].setAttribute("cx",94+Math.cos(a)*d);p[1].setAttribute("cy",72+Math.sin(a)*d)});
-const f=["Beep! My maze planner needs 0.04 s per path.","Try the game further down. No map, just LiDAR!","LQR beats guessing gains. Ask me how.","Three robots, one convoy, zero crashes.","My human speaks English C2 and is learning German.","Fun fact: the Pi's temperature sensor reads high because it sits next to the CPU."];let i=0,t;
+const f=["Beep! My maze planner needs 0.04 s per path (in simulation).","Try the game further down. No map, just LiDAR!","LQR beats guessing gains. Ask me how.","Three robots, one convoy, every requirement met.","My human speaks English C2 and is learning German.","Fun fact: the Pi's temperature sensor reads high because it sits next to the CPU."];let i=0,t;
 bot.onclick=()=>{say.textContent=f[i++%f.length];say.classList.add("on");clearTimeout(t);t=setTimeout(()=>say.classList.remove("on"),3800)};}
 // chat
 {const box=document.getElementById("msgs"),ava='<img src="assets/melani-portrait.jpg" alt="">';
