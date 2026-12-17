@@ -257,12 +257,14 @@ a{color:var(--acc-ink)}
 .ov{background:rgba(20,22,26,.82)}
 /* full-width hero map */
 .hero{overflow:hidden;isolation:isolate}
-#hmap{position:absolute!important;inset:0 0 0 58%!important;width:42%!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;z-index:-1;aspect-ratio:auto!important;
- -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+#hmap{position:absolute!important;inset:0 0 0 calc(100% - 310px)!important;width:310px!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;z-index:-1;aspect-ratio:auto!important;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}
 .hcap{position:absolute!important;left:30px!important;right:auto!important;bottom:12px!important;top:auto!important;width:auto!important;margin:0!important;color:#8a8f98;text-align:left!important}
 @media(min-width:861px){.hero{min-height:400px}}
 @media(max-width:860px){#hmap{inset:auto 0 0 0!important;width:100%!important;height:140px!important;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15) 55%,#000);mask-image:linear-gradient(180deg,transparent,#000 35%)}.hero{padding-bottom:150px}.hcap{left:22px;text-align:left!important}}
 .hero h1{text-shadow:0 2px 20px rgba(29,31,35,.9)}
+.live::after,.map::after{display:none}
+@media(max-width:860px){.hcap{display:none}}
 </style>
 </head>
 <body data-f="all">
@@ -288,10 +290,6 @@ a{color:var(--acc-ink)}
   <p class="tag" style="font-style:normal;color:var(--acc-ink)">Von der Anforderung zum funktionierenden Roboter.</p>
   <p class="lead">Studentin im <span class="hl">M.Sc. Intelligent Robotics</span> an der TH Deggendorf. Ich entwerfe, baue und teste autonome Roboter: ROS-2-Navigation und SLAM, modellbasierte Regelung auf echter Hardware und Computer Vision. Durch meine Erfahrung als Business Analyst starte ich mit klaren Anforderungen und ende mit verifizierten Ergebnissen.</p>
   <ul class="chips"><li class="on">Offen für Werkstudentenstellen</li><li>Nürnberg · München</li><li>Bis 20 Std./Woche</li><li>Englisch C2 · Deutsch B1</li></ul>
-  <div class="notes">
-    <a class="note" href="../assets/Lebenslauf_Melani_Arakkal_Lazar_Robotik_KI.pdf"><small>Robotik · Automatisierung · KI</small><b>Lebenslauf</b><i></i><i></i><i></i></a>
-    <a class="note" href="../assets/Lebenslauf_Melani_Arakkal_Lazar_Projektmanagement.pdf"><small>Technisches PM</small><b>Lebenslauf</b><i></i><i></i><i></i></a>
-  </div>
   <canvas id="hmap" width="580" height="340" role="img" aria-label="Animation: Ein Roboter kartiert eine unbekannte Umgebung mit LiDAR und folgt einem A*-Pfad zum Ziel"></canvas>
   <p class="hcap">/map · /scan · /plan · Simulation</p>
 </section>
@@ -641,7 +639,8 @@ a{color:var(--acc-ink)}
     <a class="b y" href="mailto:melaniarakkallazar1624@gmail.com">melaniarakkallazar1624@gmail.com</a>
     <a class="b" href="https://www.linkedin.com/in/melani-arakkal-lazar">LinkedIn</a>
     <a class="b" href="https://github.com/melani-arakkal-lazar">GitHub</a>
-    <a class="b" href="../assets/Lebenslauf_Melani_Arakkal_Lazar_Robotik_KI.pdf">Lebenslauf (PDF)</a>
+    <a class="b" href="../assets/Lebenslauf_Melani_Arakkal_Lazar_Robotik_KI.pdf">Lebenslauf Robotik &amp; KI (PDF)</a>
+    <a class="b" href="../assets/Lebenslauf_Melani_Arakkal_Lazar_Projektmanagement.pdf">Lebenslauf Technisches PM (PDF)</a>
   </div>
 </section>
 </main>
@@ -654,7 +653,7 @@ a{color:var(--acc-ink)}
 // filter tabs
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.body.dataset.f=b.dataset.f;scrollTo({top:0,behavior:"smooth"})});
 // hero map
-{const c=document.getElementById("hmap");if(c){const g=c.getContext("2d"),S=22,still=matchMedia("(prefers-reduced-motion: reduce)").matches;let W,H,m,seen,path,i,t0,pause=0,dpr;
+{const c=document.getElementById("hmap");if(c){const g=c.getContext("2d"),S=16,still=matchMedia("(prefers-reduced-motion: reduce)").matches;let W,H,m,seen,path,i,t0,pause=0,dpr;
 const k=(x,y)=>y*W+x;
 function size(){dpr=Math.min(2,devicePixelRatio||1);const r=c.getBoundingClientRect();c.width=r.width*dpr;c.height=r.height*dpr;W=Math.max(12,Math.floor(r.width/S));H=Math.max(8,Math.floor(r.height/S))}
 function gen(){size();for(let tries=0;tries<60;tries++){m=new Uint8Array(W*H);for(let x=0;x<W;x++){m[k(x,0)]=m[k(x,H-1)]=1}for(let y=0;y<H;y++){m[k(0,y)]=m[k(W-1,y)]=1}
