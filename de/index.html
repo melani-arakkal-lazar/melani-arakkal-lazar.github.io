@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#0a1120">
+<meta name="theme-color" content="#1d1f23">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Melani Arakkal Lazar · Robotik, Automatisierung & KI</title>
 <meta name="description" content="Melani Arakkal Lazar: M.Sc.-Studentin Intelligent Robotics in Nürnberg, sucht eine Werkstudentenstelle in Robotik, Automatisierung, KI oder technischem Projektmanagement in Nürnberg oder München.">
 <meta property="og:title" content="Melani Arakkal Lazar · Robotics &amp; Automation Engineer">
 <meta property="og:description" content="ROS 2 navigation and SLAM, control on real hardware, computer vision. Projects, lab demo videos, an interactive LiDAR demo and CV.">
-<meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image-v5.png">
+<meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image-v6.png">
 <link rel="alternate" hreflang="en" href="https://melani-arakkal-lazar.github.io/">
 <link rel="alternate" hreflang="de" href="https://melani-arakkal-lazar.github.io/de/">
 <meta property="og:url" content="https://melani-arakkal-lazar.github.io/de/">
@@ -224,46 +224,45 @@ dl.pr dt{font:700 14px Montserrat,sans-serif;color:var(--acc-ink)}dl.pr dd{margi
 footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}footer a{color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* ===== robotics control-room theme ===== */
-:root{--lilac:#0f1a2d;--mint:#0f1a2d;--peach:#0f1a2d;--sky:#0f1a2d;--pink:#0f1a2d;--sand:#0f1a2d;--teal:#0f1a2d;--bg:#0a1120;--paper:#0f1a2d;--ink:#e6edf7;--mute:#93a3bd;--line:#22324d;--alt:#152239;--acc:#38bdf8;--acc-ink:#7dd3fc;--blue:#38bdf8;--bd:1px solid #22324d;--butter:#12304a}
-body{background:radial-gradient(1200px 600px at 80% -10%,rgba(56,189,248,.10),transparent 60%),linear-gradient(rgba(56,189,248,.06) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(56,189,248,.06) 1px,transparent 1px) 0 0/32px 32px,var(--bg);color:var(--ink)}
-.card,nav{box-shadow:0 0 0 1px rgba(56,189,248,.04),0 10px 30px rgba(0,0,0,.35)}
+/* ===== RViz theme ===== */
+:root{--bg:#1d1f23;--paper:#272a30;--ink:#ececec;--mute:#a7abb3;--line:#3a3e46;--alt:#30343b;--acc:#7ccf6b;--acc-ink:#a6e39a;--blue:#7ccf6b;--bd:1px solid #3a3e46;--butter:#30343b;--lilac:#272a30;--mint:#272a30;--peach:#272a30;--sky:#272a30;--pink:#272a30;--sand:#272a30;--teal:#272a30}
+body{background:linear-gradient(rgba(160,160,170,.09) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(160,160,170,.09) 1px,transparent 1px) 0 0/48px 48px,var(--bg);color:var(--ink)}
+.card,nav{box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:
- linear-gradient(var(--acc),var(--acc)) left top/14px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) left top/2px 14px no-repeat,
- linear-gradient(var(--acc),var(--acc)) right bottom/14px 2px no-repeat,linear-gradient(var(--acc),var(--acc)) right bottom/2px 14px no-repeat;opacity:.55}
-.proj:hover{box-shadow:0 0 0 1px rgba(56,189,248,.35),0 14px 36px rgba(0,0,0,.45)}
-.lbl::before{color:#4b6a8f}
-.tabs button[aria-pressed=true]{background:#12304a;border-color:#1f5b80;color:var(--acc-ink)}
-.chips li,.note,.note+.note,.kpi div,.open,ul.tags li,.steps li,.hud,.pad button,.gbtn button,.lv button,.tool span,.lang,dialog .x{background:#0c1628;border-color:#26395a;color:var(--ink)}
-.lv button[aria-pressed=true]{background:var(--acc);color:#04121f;border-color:var(--acc)}
-.proj .chips li{background:rgba(12,22,40,.8)}
-.kv dd,.proj .one{color:#c2cde0}
+ linear-gradient(#e5484d,#e5484d) 14px 14px/18px 2px no-repeat,linear-gradient(#7ccf6b,#7ccf6b) 14px 14px/2px 18px no-repeat;opacity:.9}
+.proj:hover{box-shadow:0 0 0 1px rgba(124,207,107,.4),0 14px 36px rgba(0,0,0,.45)}
+.lbl{text-transform:lowercase;letter-spacing:.02em;font-size:12.5px}.lbl::before{content:"/";color:var(--acc)}
+.tabs button[aria-pressed=true]{background:#3a3f47;border-color:#4b515b;color:var(--acc-ink)}
+.chips li,.note,.note+.note,.kpi div,.open,ul.tags li,.steps li,.hud,.pad button,.gbtn button,.lv button,.tool span,.lang,dialog .x{background:#202328;border-color:#40454e;color:var(--ink)}
+.lv button[aria-pressed=true]{background:var(--acc);color:#14200f;border-color:var(--acc)}
+.proj .chips li{background:rgba(32,35,40,.85)}
+.kv dd,.proj .one{color:#cfd2d8}
 .note small,.steps span,.sk p,.edu p,.exp .meta,.tool,.strip span,.cap,.res span,.hud div span,.kpi span{color:var(--mute)}
-.proj .vis{--ink:#1a2238;--mute:#5a6275;--line:#d7dde8;--paper:#f3f6fb;--acc:#2457c5;--blue:#2457c5;background:#f3f6fb;border-color:#26395a}
+.proj .vis{--ink:#1a2238;--mute:#5a6275;--line:#d7dde8;--paper:#f3f6fb;--acc:#2457c5;--blue:#2457c5;background:#f3f6fb;border-color:#40454e}
 .proj .vis .cap{color:#5a6275}
 .game{background:var(--paper)}
-#gc{border-color:#26395a}
-.gh{background:var(--acc);color:#04121f}
-.end{background:linear-gradient(135deg,#0d2440,#0a1a30 60%,#082a3a);border:1px solid #1f5b80}
-.end p{color:#a9b8d0}.end a.b{border-color:#3d5f86}.end a.b.y{background:var(--acc);color:#04121f;border-color:var(--acc)}
-.live .badge{background:rgba(10,17,32,.85);color:var(--ink);border-color:#26395a}
+#gc{border-color:#40454e}
+.gh{background:var(--acc);color:#14200f}
+.end{background:#23262b linear-gradient(rgba(160,160,170,.10) 1px,transparent 1px) 0 0/24px 24px;border:1px solid #40454e}
+.end p{color:#b9bdc4}.end a.b{border-color:#5a606b}.end a.b.y{background:var(--acc);color:#14200f;border-color:var(--acc)}
+.live .badge{background:rgba(29,31,35,.85);color:var(--ink);border-color:#40454e}
 .live .badge::before{background:#22c55e;box-shadow:0 0 8px #22c55e}
 .chips li.on::before{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2),0 0 8px #22c55e}
-.about img{border-color:#26395a}
+.about img{border-color:#40454e}
 dialog::backdrop{background:rgba(3,8,18,.7)}
-.bar i{background:#2a3c5c}
-.pinlbl{background:#0c1628;color:var(--ink);border-color:#26395a}
+.bar i{background:#4a4f58}
+.pinlbl{background:#202328;color:var(--ink);border-color:#40454e}
 footer,footer a{color:var(--mute)}
 a{color:var(--acc-ink)}
-.ov{background:rgba(6,12,24,.82)}
+.ov{background:rgba(20,22,26,.82)}
 /* full-width hero map */
 .hero{overflow:hidden;isolation:isolate}
 #hmap{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;z-index:-1;aspect-ratio:auto!important;
- -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.2) 48%,#000 78%);mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.2) 48%,#000 78%)}
-.hcap{position:absolute!important;left:30px!important;right:auto!important;bottom:12px!important;top:auto!important;width:auto!important;margin:0!important;color:#6f86a8;text-align:left!important}
+ -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.18) 48%,#000 78%);mask-image:linear-gradient(90deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.18) 48%,#000 78%)}
+.hcap{position:absolute!important;left:30px!important;right:auto!important;bottom:12px!important;top:auto!important;width:auto!important;margin:0!important;color:#8a8f98;text-align:left!important}
 @media(min-width:861px){.hero{min-height:400px}}
 @media(max-width:860px){#hmap{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15) 55%,#000);mask-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15) 55%,#000)}.hero{padding-bottom:150px}.hcap{left:22px;text-align:left!important}}
-.hero h1{text-shadow:0 2px 20px rgba(10,17,32,.8)}
+.hero h1{text-shadow:0 2px 20px rgba(29,31,35,.9)}
 </style>
 </head>
 <body data-f="all">
@@ -294,7 +293,7 @@ a{color:var(--acc-ink)}
     <a class="note" href="../assets/Lebenslauf_Melani_Arakkal_Lazar_Projektmanagement.pdf"><small>Technisches PM</small><b>Lebenslauf</b><i></i><i></i><i></i></a>
   </div>
   <canvas id="hmap" width="580" height="340" role="img" aria-label="Animation: Ein Roboter kartiert eine unbekannte Umgebung mit LiDAR und folgt einem A*-Pfad zum Ziel"></canvas>
-  <p class="hcap">LiDAR-Kartierung + A*-Planung · Simulation</p>
+  <p class="hcap">/map · /scan · /plan · Simulation</p>
 </section>
 
 <section class="card live s5" data-c="about work">
@@ -667,13 +666,13 @@ seen=new Uint8Array(W*H);i=0;t0=performance.now();reveal(path[0])}
 function reveal(u){const ux=u%W+.5,uy=(u/W|0)+.5;for(let a=0;a<64;a++){const an=a/64*Math.PI*2,dx=Math.cos(an),dy=Math.sin(an);for(let r=0;r<7;r+=.25){const x=ux+dx*r|0,y=uy+dy*r|0;if(x<0||y<0||x>=W||y>=H)break;seen[k(x,y)]=1;if(m[k(x,y)])break}}}
 const cen=u=>[(u%W)*S+S/2,(u/W|0)*S+S/2];
 function draw(pos,ang,t){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,c.width,c.height);
-for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=k(x,y);if(!seen[u])continue;if(m[u]){g.fillStyle="rgba(56,189,248,.38)";g.fillRect(x*S+3,y*S+3,S-6,S-6)}else{g.fillStyle="rgba(56,189,248,.05)";g.fillRect(x*S+1,y*S+1,S-2,S-2)}}
-const gp=cen(k(W-2,H-2));g.strokeStyle="#22c55e";g.lineWidth=2.5;g.beginPath();g.arc(gp[0],gp[1],7+Math.sin(t/250)*1.5,0,7);g.stroke();
-g.setLineDash([5,6]);g.strokeStyle="rgba(125,211,252,.45)";g.lineWidth=2;g.beginPath();path.forEach((u,j)=>{const P=cen(u);j?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1])});g.stroke();g.setLineDash([]);
-g.strokeStyle="#38bdf8";g.lineWidth=3;g.shadowColor="#38bdf8";g.shadowBlur=10;g.beginPath();for(let j=0;j<=Math.min(i,path.length-1);j++){const P=cen(path[j]);j?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1])}g.lineTo(pos[0],pos[1]);g.stroke();g.shadowBlur=0;
-const sw=(t/600)%(Math.PI*2);g.fillStyle="rgba(56,189,248,.10)";g.beginPath();g.moveTo(pos[0],pos[1]);g.arc(pos[0],pos[1],7*S*.9,sw,sw+.5);g.closePath();g.fill();
-g.strokeStyle="rgba(248,113,113,.35)";g.lineWidth=1;for(let a=0;a<32;a++){const an=a/32*Math.PI*2;let r=0;const dx=Math.cos(an),dy=Math.sin(an);while(r<7*S){const x=(pos[0]+dx*r)/S|0,y=(pos[1]+dy*r)/S|0;if(x<0||y<0||x>=W||y>=H||m[k(x,y)])break;r+=3}g.beginPath();g.moveTo(pos[0],pos[1]);g.lineTo(pos[0]+dx*r,pos[1]+dy*r);g.stroke()}
-g.fillStyle="#e6f6ff";g.shadowColor="#38bdf8";g.shadowBlur=16;g.beginPath();g.arc(pos[0],pos[1],8,0,7);g.fill();g.shadowBlur=0;g.strokeStyle="#0a1120";g.lineWidth=2.5;g.beginPath();g.moveTo(pos[0],pos[1]);g.lineTo(pos[0]+Math.cos(ang)*8,pos[1]+Math.sin(ang)*8);g.stroke()}
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=k(x,y);if(!seen[u])continue;if(m[u]){g.fillStyle="#0b0c0e";g.fillRect(x*S,y*S,S,S)}else{g.fillStyle="rgba(205,205,205,.16)";g.fillRect(x*S,y*S,S,S)}}
+const gp=cen(k(W-2,H-2));g.strokeStyle="#d45fd4";g.fillStyle="#d45fd4";g.lineWidth=3;g.beginPath();g.moveTo(gp[0]-14,gp[1]);g.lineTo(gp[0]+6,gp[1]);g.stroke();g.beginPath();g.moveTo(gp[0]+12,gp[1]);g.lineTo(gp[0]+3,gp[1]-6);g.lineTo(gp[0]+3,gp[1]+6);g.closePath();g.fill();
+g.setLineDash([]);g.strokeStyle="rgba(124,207,107,.35)";g.lineWidth=2;g.beginPath();path.forEach((u,j)=>{const P=cen(u);j?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1])});g.stroke();g.setLineDash([]);
+g.strokeStyle="#7ccf6b";g.lineWidth=3;g.shadowColor="transparent";g.shadowBlur=0;g.beginPath();for(let j=0;j<=Math.min(i,path.length-1);j++){const P=cen(path[j]);j?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1])}g.lineTo(pos[0],pos[1]);g.stroke();g.shadowBlur=0;
+
+g.fillStyle="#ff3b30";for(let a=0;a<120;a++){const an=a/120*Math.PI*2;let r=0;const dx=Math.cos(an),dy=Math.sin(an);let hit=0;while(r<7*S){const x=(pos[0]+dx*r)/S|0,y=(pos[1]+dy*r)/S|0;if(x<0||y<0||x>=W||y>=H)break;if(m[k(x,y)]){hit=1;break}r+=2}if(hit)g.fillRect(pos[0]+dx*r-1.5,pos[1]+dy*r-1.5,3,3)}
+g.fillStyle="rgba(60,60,64,.95)";g.strokeStyle="#d9d9d9";g.lineWidth=1.5;g.beginPath();g.arc(pos[0],pos[1],9,0,7);g.fill();g.stroke();const ca=Math.cos(ang),sa=Math.sin(ang);g.lineWidth=3;g.strokeStyle="#ff3b30";g.beginPath();g.moveTo(pos[0],pos[1]);g.lineTo(pos[0]+ca*20,pos[1]+sa*20);g.stroke();g.strokeStyle="#34c759";g.beginPath();g.moveTo(pos[0],pos[1]);g.lineTo(pos[0]-sa*20,pos[1]+ca*20);g.stroke()}
 gen();addEventListener("resize",()=>{clearTimeout(c._r);c._r=setTimeout(gen,250)});
 if(still){path.forEach(reveal);i=path.length-1;draw(cen(path[i]),0,0)}else{let ang=0;
 function tick(t){if(pause){if(t>pause){pause=0;gen()}else draw(cen(path[path.length-1]),ang,t);requestAnimationFrame(tick);return}
