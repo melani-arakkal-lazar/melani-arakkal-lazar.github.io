@@ -207,7 +207,7 @@ svg text{font-family:Inter,sans-serif}
     <div class="wrap facts">
       <div><b>ROS 2</b><span>navigation, SLAM, multi-robot</span></div>
       <div><b>LQR · PD</b><span>controllers on Arduino hardware</span></div>
-      <div><b>35×</b><span>faster planning than grid A* in my maze project</span></div>
+      <div><b>35×</b><span>faster planning than grid A* (maze project, 30 simulation runs)</span></div>
       <div><b>English C2</b><span>German B1, in progress</span></div>
     </div>
   </div>
@@ -269,7 +269,7 @@ svg text{font-family:Inter,sans-serif}
       <li><b>Requirements</b><span>Turn the task into a checklist. Multi-robot V2V: every requirement met.</span></li>
       <li><b>Model and design</b><span>Identify the system from data. Cart rig: least-squares fits of step responses.</span></li>
       <li><b>Build</b><span>ROS 2 nodes in Python, controllers in C++ on Arduino.</span></li>
-      <li><b>Verify</b><span>Measure against metrics. Maze robot: 30 test runs, zero deadlocks.</span></li>
+      <li><b>Verify</b><span>Measure against metrics. Maze robot: 30 simulation runs, zero deadlocks.</span></li>
       <li><b>Report</b><span>Technical reports, a scientific poster and presentations.</span></li>
     </ol>
   </div>
@@ -323,14 +323,14 @@ svg text{font-family:Inter,sans-serif}
         <p class="cap" style="margin:6px 0 16px">TurtleBot3 driving through the lab maze (2× speed).</p>
         <p style="margin:0 0 6px;font-weight:600">Average planning time, 30 Gazebo runs</p>
         <div class="bars" id="bars"></div>
-        <p class="cap">Lower is better. From the original project report; zero deadlocks for graph A*.</p>
+        <p class="cap">Lower is better. From the original project report (Gazebo simulation, 30 runs); zero deadlocks for graph A*.</p>
       </div>
       <div>
         <h3>Vision-Based Maze Solving with AI Path Planning</h3>
         <p class="meta">M.Sc. project · 2026</p>
         <ul class="tags"><li>ROS 2</li><li>Gazebo</li><li>Cartographer SLAM</li><li>LiDAR</li><li>OpenCV</li><li>A*</li></ul>
         <dl class="pr"><dt>Challenge</dt><dd>Navigate an unknown maze quickly and reliably, without the training effort and instability of learning-based planners.</dd><dt>What I built</dt><dd>LiDAR PD wall following for exploration, junction detection that turns openings into waypoints, Cartographer SLAM, A* on a sparse topological graph instead of the full grid, and OpenCV goal detection, coordinated by a mission state machine. PD gains tuned from verification test results; run on a TurtleBot3 in a physical lab maze.</dd></dl>
-        <div class="res"><div><b>0.04 s</b><span>average planning time</span></div><div><b>35×</b><span>faster than grid A*</span></div><div><b>0</b><span>deadlocks in 30 runs</span></div></div>
+        <div class="res"><div><b>0.04 s</b><span>average planning time</span></div><div><b>35×</b><span>faster than grid A*</span></div><div><b>0</b><span>deadlocks in 30 simulation runs</span></div></div>
         <a class="gh" href="https://github.com/melani-arakkal-lazar/vision-based-maze-solving-ros2">View on GitHub →</a>
       </div>
     </article>
