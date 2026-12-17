@@ -1,0 +1,2 @@
+Montserrat, Hanken Grotesk and JetBrains Mono are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+Files obtained from Google Fonts and self-hosted on this site.

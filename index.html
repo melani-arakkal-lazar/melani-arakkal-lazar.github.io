@@ -8,12 +8,12 @@
 <meta property="og:title" content="Melani Arakkal Lazar · Robotics &amp; Automation Engineer">
 <meta property="og:description" content="ROS 2 navigation and SLAM, control on real hardware, computer vision. Projects, lab demo videos, an interactive LiDAR demo and CV.">
 <meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image-v4.png">
+<link rel="alternate" hreflang="en" href="https://melani-arakkal-lazar.github.io/">
+<link rel="alternate" hreflang="de" href="https://melani-arakkal-lazar.github.io/de/">
 <meta property="og:url" content="https://melani-arakkal-lazar.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="assets/fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f5f6f8;--paper:#ffffff;--ink:#1a2238;--mute:#5a6275;--line:#dde1e8;--card:#ffffff;--alt:#eef1f6;--acc:#2457c5;--acc-ink:#1d47a6;--blue:#2457c5;
 --butter:#e8eefb;--lilac:#fff;--mint:#fff;--peach:#fff;--sky:#fff;--pink:#fff;--sand:#fff;--teal:#fff;--r:16px;--bd:1px solid #d5dae3}
@@ -35,8 +35,9 @@ nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:14px
 .logo{font:800 20px Montserrat,sans-serif;text-decoration:none;color:var(--ink);flex:none}
 .logo i{color:var(--acc);font-style:normal}
 .tabs{display:flex;gap:4px;margin:0 auto;background:var(--alt);border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
-.tabs button{border:2px solid transparent;background:none;border-radius:11px;padding:7px 18px;font:600 15px Montserrat,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button{flex:none;border:2px solid transparent;background:none;border-radius:11px;padding:7px 18px;font:600 15px Montserrat,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
 .tabs button[aria-pressed=true]{background:#fff;border-color:#cfd5df;color:var(--acc-ink)}
+.lang{flex:none;font:600 13px "JetBrains Mono",ui-monospace,monospace;color:var(--acc-ink);text-decoration:none;border:1px solid #cfd5df;border-radius:8px;padding:5px 9px}.lang:hover{border-color:var(--acc)}
 .soc{display:flex;gap:10px;flex:none}
 .soc a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--ink)}
 .soc a:hover{background:var(--alt)}
@@ -58,9 +59,9 @@ body[data-f=about] [data-c]:not([data-c~=about]),body[data-f=work] [data-c]:not(
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chips li.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#22a06b;margin-right:7px;box-shadow:0 0 0 3px rgba(34,160,107,.18);vertical-align:1px}
 .chips li{border:1px solid #cfd5df;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--paper)}
-#hmap{position:absolute;right:28px;top:178px;width:290px;height:178px;border:1px solid #cfd5df;border-radius:12px;background:#f1f3f7}
-.hcap{position:absolute;right:28px;top:362px;width:290px;margin:0;font:500 11px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-align:right}
-@media(min-width:861px){.hero{min-height:400px}}
+#hmap{position:absolute;right:28px;top:196px;width:290px;height:178px;border:1px solid #cfd5df;border-radius:12px;background:#f1f3f7}
+.hcap{position:absolute;right:28px;top:380px;width:290px;margin:0;font:500 11px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-align:right}
+@media(min-width:861px){.hero{min-height:418px}}
 @media(max-width:860px){#hmap,.hcap{position:static;width:100%;max-width:420px;margin-top:16px}#hmap{height:auto;aspect-ratio:29/17}.hcap{text-align:left;margin-top:6px}}
 .notes{position:absolute;right:28px;top:28px;display:flex;gap:6px}
 .note{display:block;width:142px;background:#fff;border:var(--bd);border-radius:12px;padding:20px 14px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05);transition:transform .2s;position:relative}
@@ -111,8 +112,8 @@ form.send button{width:36px;height:36px;border-radius:50%;border:0;background:va
 /* tools */
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px}
 .tool{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;text-align:center;color:var(--mute)}
-.tool span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;border:var(--bd);font:800 15px Montserrat,sans-serif;color:#fff;box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05);transition:transform .15s}
-.tool:hover span{transform:translateY(-2px)}
+.tool span{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;border:1px solid #cfd5df;background:#f7f9fc;font:600 13px "JetBrains Mono",ui-monospace,monospace;color:var(--acc-ink);box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05);transition:transform .15s}
+.tool:hover span{transform:translateY(-2px);border-color:var(--acc)}
 /* strip */
 .strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:18px 36px}
 .strip div{text-align:center}
@@ -219,7 +220,7 @@ dl.pr dt{font:700 14px Montserrat,sans-serif;color:var(--acc-ink)}dl.pr dd{margi
 .end .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .end a.b{border:2px solid #fff;border-radius:99px;padding:10px 20px;font:700 15px Montserrat,sans-serif;color:#fff;text-decoration:none}
 .end a.b.y{background:#fff;color:var(--ink);border-color:#fff}
-footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
+footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}footer a{color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -230,6 +231,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
   <div class="tabs" role="group" aria-label="Filter">
     <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="about">About</button><button aria-pressed="false" data-f="work">Work</button><button aria-pressed="false" data-f="play">Demo</button>
   </div>
+  <a class="lang" href="de/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
   <div class="soc">
     <a href="https://www.linkedin.com/in/melani-arakkal-lazar" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.9-1.6c3 0 3.5 2 3.5 4.6V19Z"/></svg></a>
     <a href="mailto:melaniarakkallazar1624@gmail.com" aria-label="Email"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
@@ -567,18 +569,18 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 <section class="card s7" data-c="about work">
   <p class="lbl">Tools I use</p>
   <div class="tools">
-    <div class="tool"><span style="background:#22314e">ROS2</span>ROS 2</div>
-    <div class="tool"><span style="background:#3572a5">Py</span>Python</div>
-    <div class="tool"><span style="background:#00599c">C++</span>C++</div>
-    <div class="tool"><span style="background:#5c3ee8">CV</span>OpenCV</div>
-    <div class="tool"><span style="background:#ef7d00">TF</span>TensorFlow</div>
-    <div class="tool"><span style="background:#00878a">Ard</span>Arduino</div>
-    <div class="tool"><span style="background:#c51a4a">Pi</span>Raspberry Pi</div>
-    <div class="tool"><span style="background:#f26a2b">Gz</span>Gazebo</div>
-    <div class="tool"><span style="background:#2d2f45">Lnx</span>Linux</div>
-    <div class="tool"><span style="background:#f05133">Git</span>Git</div>
-    <div class="tool"><span style="background:#d64b6b">AL</span>AnyLogic</div>
-    <div class="tool"><span style="background:#2684ff">Jira</span>Jira</div>
+    <div class="tool"><span>ROS2</span>ROS 2</div>
+    <div class="tool"><span>Py</span>Python</div>
+    <div class="tool"><span>C++</span>C++</div>
+    <div class="tool"><span>CV</span>OpenCV</div>
+    <div class="tool"><span>TF</span>TensorFlow</div>
+    <div class="tool"><span>Ard</span>Arduino</div>
+    <div class="tool"><span>Pi</span>Raspberry Pi</div>
+    <div class="tool"><span>Gz</span>Gazebo</div>
+    <div class="tool"><span>Lnx</span>Linux</div>
+    <div class="tool"><span>Git</span>Git</div>
+    <div class="tool"><span>AL</span>AnyLogic</div>
+    <div class="tool"><span>Jira</span>Jira</div>
   </div>
 </section>
 
@@ -602,7 +604,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
   </div>
 </section>
 </main>
-<footer>© 2026 Melani Arakkal Lazar · Nuremberg, Germany</footer>
+<footer>© 2026 Melani Arakkal Lazar · Nuremberg, Germany · <a href="impressum.html">Legal notice &amp; privacy</a></footer>
 </div>
 
 <dialog id="dlg"><button class="x" aria-label="Close">×</button><div class="in" id="dlgin"></div></dialog>
