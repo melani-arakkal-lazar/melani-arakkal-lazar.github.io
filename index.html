@@ -6,8 +6,8 @@
 <title>Melani Arakkal Lazar · Robotics, Automation & AI</title>
 <meta name="description" content="Melani Arakkal Lazar: M.Sc. Intelligent Robotics student in Nuremberg, open to roles in Nuremberg and Munich. ROS 2, control engineering on robot hardware, computer vision. Open to Werkstudent roles in robotics, automation and AI software.">
 <meta property="og:title" content="Melani Arakkal Lazar · Robotics &amp; Automation Engineer">
-<meta property="og:description" content="ROS 2 navigation and SLAM, control on real hardware, computer vision. Projects, demo videos, a robot game and CV.">
-<meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image-v2.png">
+<meta property="og:description" content="ROS 2 navigation and SLAM, control on real hardware, computer vision. Projects, lab demo videos, an interactive LiDAR demo and CV.">
+<meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image-v3.png">
 <meta property="og:url" content="https://melani-arakkal-lazar.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,27 +15,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3efe3;--paper:#fffcf3;--ink:#1d2242;--mute:#5b5f78;--line:#d9d3c2;--card:#fffcf3;--alt:#efe9da;--acc:#6b4ce6;--acc-ink:#5a3bd6;--blue:#2563c9;
---butter:#f7dc86;--lilac:#e6defb;--mint:#dcf1d4;--peach:#fde2cf;--sky:#d8e9fb;--pink:#fbdce7;--sand:#f1e6cd;--teal:#d3eeea;--r:22px;--bd:2px solid var(--ink)}
+:root{color-scheme:light;--bg:#f5f6f8;--paper:#ffffff;--ink:#1a2238;--mute:#5a6275;--line:#dde1e8;--card:#ffffff;--alt:#eef1f6;--acc:#2457c5;--acc-ink:#1d47a6;--blue:#2457c5;
+--butter:#e8eefb;--lilac:#fff;--mint:#fff;--peach:#fff;--sky:#fff;--pink:#fff;--sand:#fff;--teal:#fff;--r:16px;--bd:1px solid #d5dae3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg) radial-gradient(#cfc7b2 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.mono{font-family:Montserrat,system-ui,sans-serif;margin:0;line-height:1.12}
 a{color:var(--acc-ink)}
 img,svg,video{max-width:100%;display:block}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .page{max-width:1120px;margin:0 auto;padding:18px max(3.5vw,14px) 40px}
-.card{background:var(--paper);border:var(--bd);border-radius:var(--r);padding:clamp(18px,2.6vw,30px);position:relative;box-shadow:0 3px 0 var(--ink)}
+.card{background:var(--paper);border:var(--bd);border-radius:var(--r);padding:clamp(18px,2.6vw,30px);position:relative;box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05)}
 .lbl{font:700 13px Montserrat,sans-serif;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
 /* nav */
-nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:14px;background:var(--paper);border:var(--bd);border-radius:var(--r);padding:10px 16px;box-shadow:0 3px 0 var(--ink)}
+nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:14px;background:var(--paper);border:var(--bd);border-radius:var(--r);padding:10px 16px;box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05)}
 .logo{font:800 20px Montserrat,sans-serif;text-decoration:none;color:var(--ink);flex:none}
 .logo i{color:var(--acc);font-style:normal}
-.tabs{display:flex;gap:4px;margin:0 auto;background:#efe9da;border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs{display:flex;gap:4px;margin:0 auto;background:var(--alt);border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
 .tabs button{border:2px solid transparent;background:none;border-radius:11px;padding:7px 18px;font:600 15px Montserrat,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
-.tabs button[aria-pressed=true]{background:var(--butter);border-color:var(--ink);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:#fff;border-color:#cfd5df;color:var(--acc-ink)}
 .soc{display:flex;gap:10px;flex:none}
 .soc a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--ink)}
 .soc a:hover{background:var(--alt)}
@@ -46,23 +46,24 @@ nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:14px
 @media(max-width:860px){.s7,.s5,.s6,.s8,.s4{grid-column:span 12}}
 body[data-f=about] [data-c]:not([data-c~=about]),body[data-f=work] [data-c]:not([data-c~=work]),body[data-f=play] [data-c]:not([data-c~=play]){display:none}
 /* hero */
-.hero{min-height:300px;padding-right:clamp(18px,28%,320px)}
-.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;margin:4px 0 10px}
+.hero{min-height:260px;padding-right:clamp(18px,28%,320px)}
+@media(min-width:861px){.hero{padding-right:340px}}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:4px 0 10px}
 .hero h1 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out 1s 2}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
 .tag{font:italic 700 clamp(18px,2.2vw,24px) Montserrat,sans-serif;margin:0 0 16px}
-.hl{background:var(--butter);border:1.5px solid var(--ink);border-radius:8px;padding:1px 8px;font-weight:700;white-space:nowrap}
+.hl{font-weight:700;color:var(--acc-ink)}
 .hero p.lead{max-width:40em;margin:0 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{border:1.5px solid var(--ink);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--paper)}
-.notes{position:absolute;right:22px;top:-14px;display:flex;gap:6px}
-.note{display:block;width:142px;background:#fff;border:var(--bd);border-radius:12px;padding:20px 14px 14px;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 var(--ink);transform:rotate(5deg);transition:transform .2s;position:relative}
-.note+.note{transform:rotate(-4deg);margin-top:26px;background:#fffbe6}
-.note:hover{transform:rotate(0) translateY(-4px)}
+.chips li{border:1px solid #cfd5df;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--paper)}
+.notes{position:absolute;right:28px;top:28px;display:flex;gap:6px}
+.note{display:block;width:142px;background:#fff;border:var(--bd);border-radius:12px;padding:20px 14px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05);transition:transform .2s;position:relative}
+.note+.note{background:#fff}
+.note:hover{transform:translateY(-3px)}
 .note small{display:block;font:700 11px Montserrat,sans-serif;color:var(--mute)}
 .note b{display:block;font:800 15px Montserrat,sans-serif;margin:2px 0 8px}
 .note i{display:block;height:5px;border-radius:3px;background:#dcdde6;margin:5px 0}.note i:nth-of-type(2){width:80%}.note i:nth-of-type(3){width:55%}
-.note::before{content:"";position:absolute;left:50%;top:-12px;width:10px;height:26px;border:2.5px solid var(--ink);border-radius:6px;transform:translateX(-50%) rotate(8deg);background:transparent}
+.note::before{display:none;content:"";position:absolute;left:50%;top:-12px;width:10px;height:26px;border:1px solid #cfd5df;border-radius:6px;transform:translateX(-50%) rotate(8deg);background:transparent}
 .bot{position:absolute;right:34px;bottom:18px;width:150px;cursor:pointer;background:none;border:0;padding:0}
 .bot svg{width:100%;height:auto;overflow:visible}
 .bot:hover .arm{animation:hand .6s ease-in-out 2}
@@ -71,17 +72,17 @@ body[data-f=about] [data-c]:not([data-c~=about]),body[data-f=work] [data-c]:not(
 .blink{animation:blink 2s steps(1) infinite}@keyframes blink{50%{fill:#f7dc86}}
 .say{position:absolute;right:120px;bottom:150px;max-width:230px;background:#fff;border:var(--bd);border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:14px;font-weight:600;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
 .say.on{opacity:1;transform:none}
-@media(max-width:860px){.hero{padding-right:clamp(18px,2.6vw,30px);padding-bottom:170px}.notes{position:static;margin:16px 0 0;justify-content:flex-start}.note,.note+.note{margin-top:0}.say{right:150px;bottom:110px}}
+@media(max-width:860px){.hero{padding-right:clamp(18px,2.6vw,30px);padding-bottom:clamp(18px,2.6vw,30px)}.notes{position:static;margin:18px 0 0;justify-content:flex-start}.note,.note+.note{margin-top:0}.say{right:150px;bottom:110px}}
 /* live photo */
 .live{padding:0;overflow:hidden;min-height:360px}
-.live video{width:100%;height:100%;object-fit:cover;object-position:50% 20%;position:absolute;inset:0}
-.live .badge{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border:1.5px solid var(--ink);border-radius:99px;padding:3px 10px;font:700 12px Montserrat,sans-serif;display:flex;align-items:center;gap:6px}
-.live .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5484d;animation:pulse 1.4s infinite}
+.live video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;position:absolute;inset:0}
+.live .badge{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border:1px solid #cfd5df;border-radius:99px;padding:3px 10px;font:700 12px Montserrat,sans-serif;display:flex;align-items:center;gap:6px}
+.live .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
 @keyframes pulse{50%{opacity:.3}}
 .live .cap{position:absolute;left:14px;bottom:14px;right:14px;color:#fff;font:700 15px Montserrat,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;margin:0 0 18px}.kv dt{font:700 14px Montserrat,sans-serif}.kv dd{margin:0;color:#3b3f5c}
 @media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr);gap:0}.kv dd{margin-bottom:8px}}
-.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi div{border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi div{border:1px solid #cfd5df;border-radius:14px;padding:10px 12px;background:#fff}
 .kpi b{display:block;font:800 clamp(20px,2.2vw,26px) Montserrat,sans-serif}.kpi span{font-size:12.5px;color:var(--mute)}
 @media(max-width:600px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* chat */
@@ -89,8 +90,8 @@ body[data-f=about] [data-c]:not([data-c~=about]),body[data-f=work] [data-c]:not(
 .msgs{flex:1;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:260px}
 .m{display:flex;gap:8px;align-items:flex-end;animation:pop .35s ease-out both}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
-.m img{width:30px;height:30px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1.5px solid var(--ink);flex:none}
-.m p{margin:0;background:#fff;border:1.5px solid var(--ink);border-radius:16px 16px 16px 4px;padding:7px 12px;font-weight:600;font-size:15px;max-width:85%}
+.m img{width:30px;height:30px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1px solid #cfd5df;flex:none}
+.m p{margin:0;background:#fff;border:1px solid #cfd5df;border-radius:16px 16px 16px 4px;padding:7px 12px;font-weight:600;font-size:15px;max-width:85%}
 .m.me{justify-content:flex-end}.m.me p{background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px}
 .typing p{letter-spacing:3px}
 form.send{display:flex;gap:8px;background:#fff;border:var(--bd);border-radius:99px;padding:5px 5px 5px 16px}
@@ -104,8 +105,8 @@ form.send button{width:36px;height:36px;border-radius:50%;border:0;background:va
 /* tools */
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px}
 .tool{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;text-align:center;color:var(--mute)}
-.tool span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;border:var(--bd);font:800 15px Montserrat,sans-serif;color:#fff;box-shadow:0 2px 0 var(--ink);transition:transform .15s}
-.tool:hover span{transform:translateY(-3px) rotate(-4deg)}
+.tool span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;border:var(--bd);font:800 15px Montserrat,sans-serif;color:#fff;box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05);transition:transform .15s}
+.tool:hover span{transform:translateY(-2px)}
 /* strip */
 .strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:18px 36px}
 .strip div{text-align:center}
@@ -118,15 +119,15 @@ form.send button{width:36px;height:36px;border-radius:50%;border:0;background:va
 @media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:300px}}
 .exp h3{font-size:18px}.exp .meta{color:var(--mute);font-size:14.5px;margin:2px 0 6px}
 .exp ul{margin:6px 0 16px;padding-left:18px}.exp li{margin:3px 0}
-.now li{list-style:none;margin:0 0 10px;padding-left:28px;position:relative}
+.now li{list-style:none;margin:0 0 10px;padding-left:22px;position:relative}
 .now ul{padding:0;margin:0}
-.now li::before{content:attr(data-i);position:absolute;left:0;top:0}
+.now li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 /* projects */
 .sec{grid-column:span 12;display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:14px}
 .sec h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
 .sec p{margin:0;color:var(--mute);max-width:34em;font-size:14.5px}
 .proj{cursor:pointer;display:flex;flex-direction:column;gap:14px;transition:transform .18s,box-shadow .18s}
-.proj:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--ink)}
+.proj:hover{transform:translateY(-4px);box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05)}
 .proj .vis{background:var(--paper);border:var(--bd);border-radius:16px;padding:12px;overflow:hidden}
 .proj .vis video{border-radius:10px;width:100%}
 .proj h3{font-size:clamp(19px,2vw,23px);font-weight:800}
@@ -148,18 +149,18 @@ form.send button{width:36px;height:36px;border-radius:50%;border:0;background:va
 svg text{font-family:"Hanken Grotesk",sans-serif}
 .sv-ink{fill:var(--ink)}.sv-mute{fill:var(--mute)}.sv-acc{fill:var(--acc)}.sv-blue{fill:var(--blue)}
 /* dialog */
-dialog{border:var(--bd);border-radius:var(--r);padding:0;max-width:min(760px,94vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+dialog{border:var(--bd);border-radius:var(--r);padding:0;max-width:min(760px,94vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05)}
 dialog::backdrop{background:rgba(29,34,66,.45);backdrop-filter:blur(3px)}
 dialog .in{padding:clamp(20px,3vw,32px);max-height:86vh;overflow:auto}
 dialog h3{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 40px 6px 0}
 dialog .x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:var(--bd);background:#fff;cursor:pointer;font:700 18px Montserrat,sans-serif}
-ul.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0}ul.tags li{border:1.5px solid var(--ink);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;background:#fff}
+ul.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0}ul.tags li{border:1px solid #cfd5df;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;background:#fff}
 dl.pr{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px 16px;margin:16px 0}
 dl.pr dt{font:700 14px Montserrat,sans-serif;color:var(--acc-ink)}dl.pr dd{margin:0}
 @media(max-width:520px){dl.pr{grid-template-columns:minmax(0,1fr);gap:2px}dl.pr dd{margin-bottom:10px}}
 .gh{display:inline-flex;gap:8px;align-items:center;margin-top:8px;font:700 15px Montserrat,sans-serif;background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:9px 18px}
 /* game */
-.game{background:#e7e1fb}
+.game{background:#fff}
 .ghead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:end;margin-bottom:14px}
 .ghead h2{font-size:clamp(24px,3vw,34px);font-weight:800}
 .ghead p{margin:4px 0 0;max-width:40em}
@@ -169,17 +170,17 @@ dl.pr dt{font:700 14px Montserrat,sans-serif;color:var(--acc-ink)}dl.pr dd{margi
 @media(max-width:760px){.gwrap{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative}
 #gc{width:100%;border:var(--bd);border-radius:14px;background:#141833;touch-action:none;display:block}
-#gc:focus-visible{outline:4px solid var(--butter)}
+#gc:focus-visible{outline:3px solid var(--acc)}
 .ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,24,51,.78);border-radius:14px;color:#fff;text-align:center;padding:18px}
 .ov[hidden]{display:none}
 .ov .box{max-width:420px}
 .ov h3{font:800 clamp(22px,3vw,32px) Montserrat,sans-serif;margin:0 0 6px}
 .ov p{margin:0 0 14px;color:#d9dcf2}
-.ov .stars{font-size:40px;letter-spacing:6px;color:var(--butter);margin:4px 0 8px}
+.ov .stars{font-size:40px;letter-spacing:6px;color:#f7c948;margin:4px 0 8px}
 .ov .stars i{font-style:normal;color:#4a4f7a}
 .ov .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .ov button{border:2px solid #fff;border-radius:99px;padding:9px 18px;font:700 15px Montserrat,sans-serif;cursor:pointer;background:transparent;color:#fff}
-.ov button.pri{background:var(--butter);color:var(--ink);border-color:var(--butter)}
+.ov button.pri{background:#f7c948;color:#1a2238;border-color:#f7c948}
 .ov .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .ov .sum div{background:rgba(255,255,255,.08);border-radius:10px;padding:8px}.ov .sum b{display:block;font:800 22px Montserrat,sans-serif}.ov .sum span{font-size:12px;color:#c4c8e6}
 .side{display:flex;flex-direction:column;gap:12px}
@@ -188,7 +189,7 @@ dl.pr dt{font:700 14px Montserrat,sans-serif;color:var(--acc-ink)}dl.pr dd{margi
 .bat{grid-column:1/-1}.bat i{display:block;height:12px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:4px;background:#eee}
 .bat i u{display:block;height:100%;background:#3fbf6f;transition:width .15s}
 .pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center}
-.pad button{border:var(--bd);background:#fff;border-radius:12px;font:800 20px Montserrat,sans-serif;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.pad button{border:var(--bd);background:#fff;border-radius:12px;font:800 20px Montserrat,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(26,34,56,.06),0 4px 14px rgba(26,34,56,.05)}
 .pad button:active{transform:translateY(2px);box-shadow:none}
 .pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
 .gbtn{display:flex;flex-wrap:wrap;gap:8px}
@@ -198,7 +199,7 @@ dl.pr dt{font:700 14px Montserrat,sans-serif;color:var(--acc-ink)}dl.pr dd{margi
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
-.steps li{border:1.5px solid var(--ink);border-radius:14px;padding:12px;background:#fff;counter-increment:s}
+.steps li{border:1px solid #cfd5df;border-radius:14px;padding:12px;background:#fff;counter-increment:s}
 .steps b{display:block;font:800 16px Montserrat,sans-serif;margin-bottom:4px}
 .steps b::before{content:counter(s) " ";color:var(--acc)}
 .steps span{font-size:14px;color:var(--mute)}
@@ -211,7 +212,7 @@ dl.pr dt{font:700 14px Montserrat,sans-serif;color:var(--acc-ink)}dl.pr dd{margi
 .end p{color:#c9cce0;margin:0 0 20px}
 .end .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .end a.b{border:2px solid #fff;border-radius:99px;padding:10px 20px;font:700 15px Montserrat,sans-serif;color:#fff;text-decoration:none}
-.end a.b.y{background:var(--butter);color:var(--ink);border-color:var(--butter)}
+.end a.b.y{background:#fff;color:var(--ink);border-color:#fff}
 footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -221,7 +222,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 <nav aria-label="Main">
   <a class="logo" href="#top">melani<i>.</i></a>
   <div class="tabs" role="group" aria-label="Filter">
-    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="about">About</button><button aria-pressed="false" data-f="work">Work</button><button aria-pressed="false" data-f="play">Play</button>
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="about">About</button><button aria-pressed="false" data-f="work">Work</button><button aria-pressed="false" data-f="play">Demo</button>
   </div>
   <div class="soc">
     <a href="https://www.linkedin.com/in/melani-arakkal-lazar" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.9-1.6c3 0 3.5 2 3.5 4.6V19Z"/></svg></a>
@@ -233,38 +234,21 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 <main class="grid" id="top">
 
 <section class="card hero s12" data-c="about work">
-  <p class="lbl">Robotics · Automation · AI</p>
-  <h1>Hi, I'm Melani <span class="wave" aria-hidden="true">👋</span></h1>
-  <p class="tag">From requirements to working robots.</p>
+  <p class="lbl">Robotics · Automation · AI · Technical project management</p>
+  <h1>Melani Arakkal Lazar</h1>
+  <p class="tag" style="font-style:normal;color:var(--acc-ink)">From requirements to working robots.</p>
   <p class="lead"><span class="hl">M.Sc. Intelligent Robotics</span> student at TH Deggendorf who designs, builds and tests autonomous robots: ROS 2 navigation and SLAM, model-based control on real hardware and computer vision. Business-analyst background, so I start from clear requirements and finish with verified results.</p>
   <ul class="chips"><li>Open to Werkstudent roles</li><li>Nuremberg · Munich</li><li>Up to 20 h/week</li><li>English C2 · German B1</li></ul>
   <div class="notes">
     <a class="note" href="assets/CV_Melani_Arakkal_Lazar_Robotics_AI.pdf"><small>Robotics · Automation · AI</small><b>CV (PDF)</b><i></i><i></i><i></i></a>
     <a class="note" href="assets/CV_Melani_Arakkal_Lazar_Project_Management.pdf"><small>Technical PM</small><b>CV (PDF)</b><i></i><i></i><i></i></a>
   </div>
-  <button class="bot" id="bot" aria-label="Robot assistant: click for a robot fact">
-    <svg viewBox="0 0 160 160" aria-hidden="true">
-      <line x1="80" y1="22" x2="80" y2="40" stroke="#1d2242" stroke-width="4"/>
-      <circle cx="80" cy="18" r="7" fill="#e5484d" stroke="#1d2242" stroke-width="3" class="blink"/>
-      <rect x="34" y="40" width="92" height="66" rx="20" fill="#fffcf3" stroke="#1d2242" stroke-width="4"/>
-      <rect x="46" y="52" width="68" height="40" rx="14" fill="#1d2242"/>
-      <circle cx="66" cy="72" r="9" fill="#fff"/><circle cx="94" cy="72" r="9" fill="#fff"/>
-      <circle id="p1" cx="66" cy="72" r="4.5" fill="#1d2242"/><circle id="p2" cx="94" cy="72" r="4.5" fill="#1d2242"/>
-      <path d="M72 86 q8 5 16 0" stroke="#f7dc86" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <rect x="50" y="110" width="60" height="34" rx="10" fill="#e6defb" stroke="#1d2242" stroke-width="4"/>
-      <circle cx="80" cy="127" r="6" fill="#6b4ce6"/>
-      <g class="arm"><path d="M110 120 L136 104 L146 84" stroke="#1d2242" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="147" cy="80" r="6" fill="#f7dc86" stroke="#1d2242" stroke-width="3"/></g>
-      <path d="M50 122 L30 136" stroke="#1d2242" stroke-width="5" stroke-linecap="round"/>
-      <rect x="54" y="144" width="18" height="10" rx="4" fill="#1d2242"/><rect x="88" y="144" width="18" height="10" rx="4" fill="#1d2242"/>
-    </svg>
-  </button>
-  <p class="say" id="say" aria-live="polite"></p>
 </section>
 
-<section class="card live s5" data-c="about">
-  <video src="assets/melani-live.mp4" poster="assets/melani-live.jpg" autoplay muted loop playsinline aria-label="Short clip of Melani smiling on a snowy day"></video>
-  <span class="badge">Live</span>
-  <span class="cap">Snow day in Germany ❄</span>
+<section class="card live s5" data-c="about work">
+  <video src="assets/maze-robot.mp4" poster="assets/maze-robot-poster.jpg" autoplay muted loop playsinline aria-label="TurtleBot3 driving autonomously through a physical maze in the lab"></video>
+  <span class="badge">Lab demo</span>
+  <span class="cap">TurtleBot3 solving a real maze · TH Deggendorf robotics lab</span>
 </section>
 
 <section class="card s7 facts" data-c="about work">
@@ -319,7 +303,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
         <a class="gh" href="https://github.com/melani-arakkal-lazar/multi-robot-v2v-slam-ros2">Code on GitHub →</a>
       </div>
 </article>
-<article class="card proj s6" data-c="work" tabindex="0" style="background:var(--butter)" aria-label="Vision-Based Maze Solving with AI Path Planning: open details">
+<article class="card proj s6" data-c="work" tabindex="0" style="background:#fff" aria-label="Vision-Based Maze Solving with AI Path Planning: open details">
   <div class="vis"><video src="assets/maze-robot.mp4" poster="assets/maze-robot-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="TurtleBot3 driving through a physical maze in the lab"></video><p class="cap">Real lab maze, 2× speed</p></div>
   <div><p class="meta">M.Sc. project · 2026</p><h3>Vision-Based Maze Solving with AI Path Planning</h3></div>
   <p class="one">A TurtleBot3 finds its way through an unknown maze: no prior map, no remote control.</p>
@@ -479,7 +463,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 
 <section class="card game s12" data-c="play" id="play">
   <div class="ghead">
-    <div><p class="lbl">Play · 3 levels</p><h2>You are the robot. No map, just LiDAR.</h2>
+    <div><p class="lbl">Interactive demo · 3 levels</p><h2>You are the robot. No map, just LiDAR.</h2>
     <p>Like my maze robot, you only see what the sensor sees. Reach the yellow goal before the battery runs out, then compare your route with A*.</p></div>
     <div class="lv" role="group" aria-label="Level"><button data-l="0" aria-pressed="true">Level 1</button><button data-l="1" aria-pressed="false">Level 2</button><button data-l="2" aria-pressed="false">Level 3</button></div>
   </div>
@@ -547,21 +531,11 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 <section class="card now s5" data-c="about" style="background:var(--mint)">
   <p class="lbl">Right now</p>
   <ul>
-    <li data-i="🤖">Control engineering on robot hardware: next up, distance control on a mecanum robot</li>
-    <li data-i="🇩🇪">Learning German (B1 course)</li>
-    <li data-i="🔎">Looking for a Werkstudent role in robotics, automation, AI or technical PM</li>
-    <li data-i="📍">Nuremberg or Munich, can start now, up to 20 h/week</li>
+    <li data-i="–">Control engineering on robot hardware: next up, distance control on a mecanum robot</li>
+    <li data-i="–">Learning German (B1 course)</li>
+    <li data-i="–">Looking for a Werkstudent role in robotics, automation, AI or technical PM</li>
+    <li data-i="–">Nuremberg or Munich, can start now, up to 20 h/week</li>
   </ul>
-</section>
-
-<section class="card chat s7" data-c="about">
-  <div class="msgs" id="msgs" aria-live="polite"></div>
-  <form class="send" id="send">
-    <label class="sr" for="mi">Message to Melani</label>
-    <input id="mi" autocomplete="off" placeholder="Say hi to Melani…">
-    <button aria-label="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-  </form>
-  <small>Your message opens in your own email app, nothing is stored here.</small>
 </section>
 
 <section class="card map s5" data-c="about">
@@ -579,7 +553,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
     <circle cx="205" cy="146" r="22" fill="#3b82f6" opacity=".25"><animate attributeName="r" values="12;34;12" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.6s" repeatCount="indefinite"/></circle>
     <circle cx="205" cy="146" r="10" fill="#3b82f6" stroke="#fff" stroke-width="3"/>
   </svg>
-  <span class="pinlbl">📍 Nuremberg, DE</span>
+  <span class="pinlbl">Nuremberg, DE</span>
 </section>
 
 <section class="card s7" data-c="about work">
@@ -628,18 +602,6 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
 <script>
 // filter tabs
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.body.dataset.f=b.dataset.f;scrollTo({top:0,behavior:"smooth"})});
-// robot eyes + facts
-{const p=[document.getElementById("p1"),document.getElementById("p2")],bot=document.getElementById("bot"),say=document.getElementById("say");
-addEventListener("pointermove",e=>{const r=bot.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.45,a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(4,Math.hypot(e.clientX-cx,e.clientY-cy)/40);p[0].setAttribute("cx",66+Math.cos(a)*d);p[0].setAttribute("cy",72+Math.sin(a)*d);p[1].setAttribute("cx",94+Math.cos(a)*d);p[1].setAttribute("cy",72+Math.sin(a)*d)});
-const f=["Beep! My maze planner needs 0.04 s per path (in simulation).","Try the game further down. No map, just LiDAR!","LQR beats guessing gains. Ask me how.","Three robots, one convoy, every requirement met.","My human speaks English C2 and is learning German.","Fun fact: the Pi's temperature sensor reads high because it sits next to the CPU."];let i=0,t;
-bot.onclick=()=>{say.textContent=f[i++%f.length];say.classList.add("on");clearTimeout(t);t=setTimeout(()=>say.classList.remove("on"),3800)};}
-// chat
-{const box=document.getElementById("msgs"),ava='<img src="assets/melani-portrait.jpg" alt="">';
-const add=(h,me)=>{const d=document.createElement("div");d.className="m"+(me?" me":"");d.innerHTML=(me?"":ava)+"<p></p>";d.querySelector("p").textContent=h;box.append(d);box.scrollTop=1e5;return d};
-const seq=["Hii! Glad to see you here 👋","I'm looking for a Werkstudent role in robotics, automation or AI.","Write me a message, I reply fast!"];
-seq.forEach((s,k)=>setTimeout(()=>add(s),400+k*1100));
-document.getElementById("send").onsubmit=e=>{e.preventDefault();const i=document.getElementById("mi"),v=i.value.trim();if(!v)return;add(v,true);i.value="";
-setTimeout(()=>{add("Thanks! Opening your email app so it reaches me 📬");setTimeout(()=>{location.href="mailto:melaniarakkallazar1624@gmail.com?subject="+encodeURIComponent("Hi Melani (from your website)")+"&body="+encodeURIComponent(v)},900)},600)};}
 // project dialogs
 {const dlg=document.getElementById("dlg"),inn=document.getElementById("dlgin");
 document.querySelectorAll(".proj").forEach(c=>{const open=()=>{inn.innerHTML=c.querySelector(".det").innerHTML;dlg.showModal()};c.addEventListener("click",e=>{if(e.target.closest("a"))return;open()});c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
