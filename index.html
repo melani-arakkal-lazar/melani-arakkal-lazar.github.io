@@ -139,6 +139,15 @@ footer{background:#101418;color:#8d98a1;font-size:14px;padding:18px max(5vw,16px
 svg text{font-family:Inter,sans-serif}
 .halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
 .sv-ink{fill:var(--ink)}.sv-mute{fill:var(--mute)}.sv-acc{fill:var(--acc)}.sv-blue{fill:var(--blue)}
+.me .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.me figure{margin:0;position:relative}
+.me img{display:block;width:100%;height:auto;border-radius:18px;filter:grayscale(1) contrast(1.05);box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.me figure::after{content:"";position:absolute;left:-14px;bottom:-14px;width:46%;height:46%;border-left:4px solid var(--acc);border-bottom:4px solid var(--acc);border-radius:0 0 0 18px;pointer-events:none}
+.me .quote{font-family:Manrope,Inter,sans-serif;font-size:clamp(24px,2.8vw,34px);font-weight:800;line-height:1.2;margin:0 0 20px}
+.me .quote em{font-style:normal;color:var(--acc-ink)}
+.me ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.me li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+@media(max-width:800px){.me .wrap{grid-template-columns:minmax(0,1fr)}.me figure{max-width:420px}}
 </style>
 </head>
 <body>
@@ -205,6 +214,19 @@ svg text{font-family:Inter,sans-serif}
 </header>
 
 
+
+<section class="band me" id="me">
+  <div class="wrap">
+    <figure><img src="assets/melani-portrait.jpg" alt="Portrait of Melani Arakkal Lazar" width="800" height="817" loading="lazy"></figure>
+    <div>
+      <p class="kick">A bit about me</p>
+      <p class="quote">I like robots that leave the simulator and <em>work in the real world.</em></p>
+      <p>I moved from India to Germany in March 2025 for my M.Sc. in Intelligent Robotics at TH Deggendorf (Campus Cham), and I live in Nuremberg. Before my master's, I worked as a business analyst, which is why I start every project with clear requirements and finish it with tests and documentation.</p>
+      <p>In my labs I've taken projects from code to hardware: a TurtleBot3 that solves a real maze, LQR and PD controllers on Arduino robots, and sensor systems on a Raspberry Pi 5. Next goal: a working-student role where I can do the same on real products.</p>
+      <ul><li>Based in Nuremberg</li><li>English C2</li><li>German B1, learning</li><li>Available now</li></ul>
+    </div>
+  </div>
+</section>
 
 <section class="band alt" id="experience">
   <div class="wrap two">
