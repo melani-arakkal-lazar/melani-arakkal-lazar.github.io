@@ -302,7 +302,7 @@ a{color:var(--acc-ink)}
 <section class="card viz s5" data-c="about work" aria-label="Simulation: mapping + path planning">
   <div class="vbar"><span><i></i><i></i><i></i> <b>rviz2</b> · /map /scan /plan</span><span>Simulation</span></div>
   <canvas id="hmap" role="img" aria-label="Animation: a robot maps an unknown grid with LiDAR and follows an A* path to the goal"></canvas>
-  <p class="vleg"><span style="--c:#0b0c0e;outline:1px solid #555">wall</span><span style="--c:rgba(205,205,205,.35)">free</span><span style="--c:#ff3b30">LiDAR scan</span><span style="--c:#7ccf6b">A* path</span><span style="--c:#d45fd4">goal</span></p>
+  <p class="vleg"><span style="--c:#d7dae0">wall</span><span style="--c:#3a3d44">explored</span><span style="--c:#ff453a">LiDAR scan</span><span style="--c:#7ccf6b">A* path</span><span style="--c:#d45fd4">goal</span></p>
 </section>
 
 <section class="card live s5" data-c="about work">
@@ -664,31 +664,54 @@ a{color:var(--acc-ink)}
 // filter tabs
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.body.dataset.f=b.dataset.f;scrollTo({top:0,behavior:"smooth"})});
 // hero map
-{const c=document.getElementById("hmap");if(c){const g=c.getContext("2d"),S=18,still=matchMedia("(prefers-reduced-motion: reduce)").matches;let W,H,m,seen,path,i,t0,pause=0,dpr;
-const k=(x,y)=>y*W+x;
-function size(){dpr=Math.min(2,devicePixelRatio||1);const r=c.getBoundingClientRect();c.width=r.width*dpr;c.height=r.height*dpr;W=Math.max(12,Math.floor(r.width/S));H=Math.max(8,Math.floor(r.height/S))}
-function gen(){size();for(let tries=0;tries<60;tries++){m=new Uint8Array(W*H);for(let x=0;x<W;x++){m[k(x,0)]=m[k(x,H-1)]=1}for(let y=0;y<H;y++){m[k(0,y)]=m[k(W-1,y)]=1}
-const n=Math.round(W*H/22);for(let q=0;q<n;q++){const vert=Math.random()<.5,len=3+(Math.random()*6|0),x=2+(Math.random()*(W-4)|0),y=2+(Math.random()*(H-4)|0);for(let j=0;j<len;j++){const a=vert?x:x+j,b=vert?y+j:y;if(a>0&&a<W-1&&b>0&&b<H-1)m[k(a,b)]=1}}
-const s=k(1,1),goal=k(W-2,H-2);m[s]=m[goal]=0;const pr=new Int32Array(W*H).fill(-1),q=[s];pr[s]=s;
-while(q.length){const u=q.shift(),ux=u%W,uy=u/W|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const v=k(ux+dx,uy+dy);if(!m[v]&&pr[v]<0){pr[v]=u;q.push(v)}}}
-if(pr[goal]<0)continue;path=[];for(let u=goal;u!==pr[u];u=pr[u])path.push(u);path.push(s);path.reverse();if(path.length>(W+H)*.9)break}
-seen=new Uint8Array(W*H);i=0;t0=performance.now();reveal(path[0])}
-function reveal(u){const ux=u%W+.5,uy=(u/W|0)+.5;for(let a=0;a<64;a++){const an=a/64*Math.PI*2,dx=Math.cos(an),dy=Math.sin(an);for(let r=0;r<7;r+=.25){const x=ux+dx*r|0,y=uy+dy*r|0;if(x<0||y<0||x>=W||y>=H)break;seen[k(x,y)]=1;if(m[k(x,y)])break}}}
-const cen=u=>[(u%W)*S+S/2,(u/W|0)*S+S/2];
-function draw(pos,ang,t){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,c.width,c.height);
-for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=k(x,y);if(!seen[u])continue;if(m[u]){g.fillStyle="#0b0c0e";g.fillRect(x*S,y*S,S,S)}else{g.fillStyle="rgba(205,205,205,.16)";g.fillRect(x*S,y*S,S,S)}}
-const gp=cen(k(W-2,H-2));g.strokeStyle="#d45fd4";g.fillStyle="#d45fd4";g.lineWidth=3;g.beginPath();g.moveTo(gp[0]-14,gp[1]);g.lineTo(gp[0]+6,gp[1]);g.stroke();g.beginPath();g.moveTo(gp[0]+12,gp[1]);g.lineTo(gp[0]+3,gp[1]-6);g.lineTo(gp[0]+3,gp[1]+6);g.closePath();g.fill();
-g.setLineDash([]);g.strokeStyle="rgba(124,207,107,.35)";g.lineWidth=2;g.beginPath();path.forEach((u,j)=>{const P=cen(u);j?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1])});g.stroke();g.setLineDash([]);
-g.strokeStyle="#7ccf6b";g.lineWidth=3;g.shadowColor="transparent";g.shadowBlur=0;g.beginPath();for(let j=0;j<=Math.min(i,path.length-1);j++){const P=cen(path[j]);j?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1])}g.lineTo(pos[0],pos[1]);g.stroke();g.shadowBlur=0;
-
-g.fillStyle="#ff3b30";for(let a=0;a<120;a++){const an=a/120*Math.PI*2;let r=0;const dx=Math.cos(an),dy=Math.sin(an);let hit=0;while(r<7*S){const x=(pos[0]+dx*r)/S|0,y=(pos[1]+dy*r)/S|0;if(x<0||y<0||x>=W||y>=H)break;if(m[k(x,y)]){hit=1;break}r+=2}if(hit)g.fillRect(pos[0]+dx*r-1.5,pos[1]+dy*r-1.5,3,3)}
-g.fillStyle="rgba(60,60,64,.95)";g.strokeStyle="#d9d9d9";g.lineWidth=1.5;g.beginPath();g.arc(pos[0],pos[1],9,0,7);g.fill();g.stroke();const ca=Math.cos(ang),sa=Math.sin(ang);g.lineWidth=3;g.strokeStyle="#ff3b30";g.beginPath();g.moveTo(pos[0],pos[1]);g.lineTo(pos[0]+ca*20,pos[1]+sa*20);g.stroke();g.strokeStyle="#34c759";g.beginPath();g.moveTo(pos[0],pos[1]);g.lineTo(pos[0]-sa*20,pos[1]+ca*20);g.stroke()}
+{const c=document.getElementById("hmap");if(c){const g=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W,H,CS,ox,oy,dpr,cw,ch,wallE,wallS,seen,path,t0,pause=0,ang=0;
+// wallE[x][y]: wall on east side of cell; wallS: wall on south side
+const id=(x,y)=>y*W+x;
+function size(){dpr=Math.min(2,devicePixelRatio||1);const r=c.getBoundingClientRect();cw=r.width;ch=r.height;c.width=cw*dpr;c.height=ch*dpr;
+CS=Math.max(24,Math.min(34,Math.floor(Math.min(cw,ch)/10)));W=Math.max(6,Math.floor((cw-24)/CS));H=Math.max(5,Math.floor((ch-24)/CS));ox=Math.round((cw-W*CS)/2);oy=Math.round((ch-H*CS)/2)}
+function gen(){size();wallE=new Uint8Array(W*H).fill(1);wallS=new Uint8Array(W*H).fill(1);const vis=new Uint8Array(W*H),st=[0];vis[0]=1;
+while(st.length){const u=st[st.length-1],x=u%W,y=u/W|0,n=[];if(x>0&&!vis[u-1])n.push([u-1,"W"]);if(x<W-1&&!vis[u+1])n.push([u+1,"E"]);if(y>0&&!vis[u-W])n.push([u-W,"N"]);if(y<H-1&&!vis[u+W])n.push([u+W,"S"]);
+if(!n.length){st.pop();continue}const[v,d]=n[Math.random()*n.length|0];if(d=="E")wallE[u]=0;else if(d=="W")wallE[v]=0;else if(d=="S")wallS[u]=0;else wallS[v]=0;vis[v]=1;st.push(v)}
+// a few loops so it looks like a real environment
+for(let i=0;i<Math.round(W*H*.08);i++){const x=Math.random()*(W-1)|0,y=Math.random()*(H-1)|0;Math.random()<.5?wallE[id(x,y)]=0:wallS[id(x,y)]=0}
+// BFS shortest path
+const goal=id(W-1,H-1),pr=new Int32Array(W*H).fill(-1),q=[0];pr[0]=0;while(q.length){const u=q.shift(),x=u%W,y=u/W|0;const nb=[];if(x<W-1&&!wallE[u])nb.push(u+1);if(x>0&&!wallE[u-1])nb.push(u-1);if(y<H-1&&!wallS[u])nb.push(u+W);if(y>0&&!wallS[u-W])nb.push(u-W);for(const v of nb)if(pr[v]<0){pr[v]=u;q.push(v)}}
+path=[];for(let u=goal;u!==0;u=pr[u])path.push(u);path.push(0);path.reverse();seen=new Uint8Array(W*H);t0=performance.now();ang=0;scan(cen(0))}
+const cen=u=>[ox+(u%W)*CS+CS/2,oy+(u/W|0)*CS+CS/2];
+// exact ray cast through the cell grid; returns hit point on a wall line
+function ray(px,py,an,maxR){const dx=Math.cos(an),dy=Math.sin(an);let cx=Math.floor((px-ox)/CS),cy=Math.floor((py-oy)/CS);
+const sx=dx>0?1:-1,sy=dy>0?1:-1;let tMaxX=dx?((ox+(cx+(dx>0))*CS)-px)/dx:1e9,tMaxY=dy?((oy+(cy+(dy>0))*CS)-py)/dy:1e9;const tdx=dx?CS/Math.abs(dx):1e9,tdy=dy?CS/Math.abs(dy):1e9;
+for(let k=0;k<60;k++){if(cx>=0&&cy>=0&&cx<W&&cy<H)seen[id(cx,cy)]=1;let t,blocked;
+if(tMaxX<tMaxY){t=tMaxX;if(t>maxR)return null;blocked=sx>0?(cx>=W-1||wallE[id(cx,cy)]):(cx<=0||wallE[id(cx-1,cy)]);if(blocked)return[px+dx*t,py+dy*t];cx+=sx;tMaxX+=tdx}
+else{t=tMaxY;if(t>maxR)return null;blocked=sy>0?(cy>=H-1||wallS[id(cx,cy)]):(cy<=0||wallS[id(cx,cy-1)]);if(blocked)return[px+dx*t,py+dy*t];cy+=sy;tMaxY+=tdy}}return null}
+let hits=[];function scan(p){hits=[];const R=CS*4.2;for(let a=0;a<180;a++){const h=ray(p[0],p[1],a/180*Math.PI*2,R);if(h)hits.push(h)}}
+function draw(p,t){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,cw,ch);
+// faint 1-cell grid like rviz
+g.strokeStyle="rgba(255,255,255,.04)";g.lineWidth=1;g.beginPath();for(let x=0;x<=W;x++){g.moveTo(ox+x*CS+.5,oy);g.lineTo(ox+x*CS+.5,oy+H*CS)}for(let y=0;y<=H;y++){g.moveTo(ox,oy+y*CS+.5);g.lineTo(ox+W*CS,oy+y*CS+.5)}g.stroke();
+// explored free space
+g.fillStyle="rgba(200,204,212,.10)";for(let u=0;u<W*H;u++)if(seen[u])g.fillRect(ox+(u%W)*CS,oy+(u/W|0)*CS,CS,CS);
+// mapped walls (only next to explored cells)
+g.strokeStyle="#d7dae0";g.lineWidth=3;g.lineCap="square";g.beginPath();
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=id(x,y);const X=ox+x*CS,Y=oy+y*CS;
+if(x==0&&seen[u]){g.moveTo(X,Y);g.lineTo(X,Y+CS)}if(y==0&&seen[u]){g.moveTo(X,Y);g.lineTo(X+CS,Y)}
+if(wallE[u]&&(seen[u]||(x<W-1&&seen[u+1]))){g.moveTo(X+CS,Y);g.lineTo(X+CS,Y+CS)}
+if(wallS[u]&&(seen[u]||(y<H-1&&seen[u+W]))){g.moveTo(X,Y+CS);g.lineTo(X+CS,Y+CS)}}g.stroke();
+// global plan
+g.strokeStyle="rgba(124,207,107,.28)";g.lineWidth=2;g.beginPath();path.forEach((u,j)=>{const P=cen(u);j?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1])});g.stroke();
+// driven path
+const f=Math.min(path.length-1,(t-t0)/260);const n=f|0;g.strokeStyle="#7ccf6b";g.lineWidth=3;g.lineJoin="round";g.beginPath();for(let j=0;j<=n;j++){const P=cen(path[j]);j?g.lineTo(P[0],P[1]):g.moveTo(P[0],P[1])}g.lineTo(p[0],p[1]);g.stroke();
+// goal pose arrow
+const G=cen(path[path.length-1]);g.strokeStyle="#d45fd4";g.fillStyle="#d45fd4";g.lineWidth=3;g.beginPath();g.moveTo(G[0]-CS*.32,G[1]);g.lineTo(G[0]+CS*.12,G[1]);g.stroke();g.beginPath();g.moveTo(G[0]+CS*.32,G[1]);g.lineTo(G[0]+CS*.08,G[1]-CS*.16);g.lineTo(G[0]+CS*.08,G[1]+CS*.16);g.closePath();g.fill();
+// laser scan points
+g.fillStyle="#ff453a";for(const h of hits)g.fillRect(h[0]-1.5,h[1]-1.5,3,3);
+// robot footprint + TF axes
+const r=CS*.28;g.fillStyle="#3a3d44";g.strokeStyle="#e8e8e8";g.lineWidth=1.5;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();g.stroke();
+const ca=Math.cos(ang),sa=Math.sin(ang),L=CS*.55;g.lineWidth=2.5;g.strokeStyle="#ff453a";g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+ca*L,p[1]+sa*L);g.stroke();g.strokeStyle="#30d158";g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]-sa*L,p[1]+ca*L);g.stroke()}
+function pos(t){const f=Math.min(path.length-1,(t-t0)/260),i=f|0,a=cen(path[i]),b=cen(path[Math.min(path.length-1,i+1)]),fr=f-i;const ta=Math.atan2(b[1]-a[1],b[0]-a[0]);if(i<path.length-1){let d=ta-ang;d=Math.atan2(Math.sin(d),Math.cos(d));ang+=d*.25}return[a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr,i]}
 gen();addEventListener("resize",()=>{clearTimeout(c._r);c._r=setTimeout(gen,250)});
-if(still){path.forEach(reveal);i=path.length-1;draw(cen(path[i]),0,0)}else{let ang=0;
-function tick(t){if(pause){if(t>pause){pause=0;gen()}else draw(cen(path[path.length-1]),ang,t);requestAnimationFrame(tick);return}
-const f=(t-t0)/150;i=Math.min(path.length-1,f|0);const a=cen(path[i]),b=cen(path[Math.min(path.length-1,i+1)]),fr=f-(f|0);const pos=[a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr];
-if(i<path.length-1){reveal(path[i+1]);const ta=Math.atan2(b[1]-a[1],b[0]-a[0]);let d=ta-ang;d=Math.atan2(Math.sin(d),Math.cos(d));ang+=d*.2}draw(pos,ang,t);if(i>=path.length-1)pause=t+2200;requestAnimationFrame(tick)}
-requestAnimationFrame(tick)}}}
+if(still){for(const u of path)scan(cen(u));t0=-1e9;draw(cen(path[path.length-1]),0)}else{let last=0;
+function tick(t){if(pause&&t>pause){pause=0;gen()}const P=pos(t);if(t-last>60){scan(P);last=t}draw(P,t);if(!pause&&P[2]>=path.length-1)pause=t+2500;requestAnimationFrame(tick)}requestAnimationFrame(tick)}}}
 // project dialogs
 {const dlg=document.getElementById("dlg"),inn=document.getElementById("dlgin");
 document.querySelectorAll(".proj").forEach(c=>{const open=()=>{inn.innerHTML=c.querySelector(".det").innerHTML;dlg.showModal()};c.addEventListener("click",e=>{if(e.target.closest("a"))return;open()});c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
