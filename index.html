@@ -229,7 +229,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}foot
 body{background:linear-gradient(rgba(160,160,170,.09) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(160,160,170,.09) 1px,transparent 1px) 0 0/48px 48px,var(--bg);color:var(--ink)}
 .card,nav{box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:
- linear-gradient(#e5484d,#e5484d) 14px 14px/18px 2px no-repeat,linear-gradient(#7ccf6b,#7ccf6b) 14px 14px/2px 18px no-repeat;opacity:.9}
+ linear-gradient(#e5484d,#e5484d) 8px 8px/16px 2px no-repeat,linear-gradient(#7ccf6b,#7ccf6b) 8px 8px/2px 16px no-repeat;opacity:.9}
 .proj:hover{box-shadow:0 0 0 1px rgba(124,207,107,.4),0 14px 36px rgba(0,0,0,.45)}
 .lbl{text-transform:lowercase;letter-spacing:.02em;font-size:12.5px}.lbl::before{content:"/";color:var(--acc)}
 .tabs button[aria-pressed=true]{background:#3a3f47;border-color:#4b515b;color:var(--acc-ink)}
@@ -257,11 +257,11 @@ a{color:var(--acc-ink)}
 .ov{background:rgba(20,22,26,.82)}
 /* full-width hero map */
 .hero{overflow:hidden;isolation:isolate}
-#hmap{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;z-index:-1;aspect-ratio:auto!important;
- -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.18) 48%,#000 78%);mask-image:linear-gradient(90deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.18) 48%,#000 78%)}
+#hmap{position:absolute!important;inset:0 0 0 58%!important;width:42%!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;z-index:-1;aspect-ratio:auto!important;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
 .hcap{position:absolute!important;left:30px!important;right:auto!important;bottom:12px!important;top:auto!important;width:auto!important;margin:0!important;color:#8a8f98;text-align:left!important}
 @media(min-width:861px){.hero{min-height:400px}}
-@media(max-width:860px){#hmap{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15) 55%,#000);mask-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15) 55%,#000)}.hero{padding-bottom:150px}.hcap{left:22px;text-align:left!important}}
+@media(max-width:860px){#hmap{inset:auto 0 0 0!important;width:100%!important;height:140px!important;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15) 55%,#000);mask-image:linear-gradient(180deg,transparent,#000 35%)}.hero{padding-bottom:150px}.hcap{left:22px;text-align:left!important}}
 .hero h1{text-shadow:0 2px 20px rgba(29,31,35,.9)}
 </style>
 </head>
@@ -659,7 +659,7 @@ const k=(x,y)=>y*W+x;
 function size(){dpr=Math.min(2,devicePixelRatio||1);const r=c.getBoundingClientRect();c.width=r.width*dpr;c.height=r.height*dpr;W=Math.max(12,Math.floor(r.width/S));H=Math.max(8,Math.floor(r.height/S))}
 function gen(){size();for(let tries=0;tries<60;tries++){m=new Uint8Array(W*H);for(let x=0;x<W;x++){m[k(x,0)]=m[k(x,H-1)]=1}for(let y=0;y<H;y++){m[k(0,y)]=m[k(W-1,y)]=1}
 const n=Math.round(W*H/22);for(let q=0;q<n;q++){const vert=Math.random()<.5,len=3+(Math.random()*6|0),x=2+(Math.random()*(W-4)|0),y=2+(Math.random()*(H-4)|0);for(let j=0;j<len;j++){const a=vert?x:x+j,b=vert?y+j:y;if(a>0&&a<W-1&&b>0&&b<H-1)m[k(a,b)]=1}}
-const sx=Math.floor(W*.40),s=k(sx,2),goal=k(W-2,H-2);m[s]=m[goal]=0;const pr=new Int32Array(W*H).fill(-1),q=[s];pr[s]=s;
+const sx=Math.max(2,Math.floor(W*.2)),s=k(sx,2),goal=k(W-2,H-2);m[s]=m[goal]=0;const pr=new Int32Array(W*H).fill(-1),q=[s];pr[s]=s;
 while(q.length){const u=q.shift(),ux=u%W,uy=u/W|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const v=k(ux+dx,uy+dy);if(!m[v]&&pr[v]<0){pr[v]=u;q.push(v)}}}
 if(pr[goal]<0)continue;path=[];for(let u=goal;u!==pr[u];u=pr[u])path.push(u);path.push(s);path.reverse();if(path.length>W*.6)break}
 seen=new Uint8Array(W*H);i=0;t0=performance.now();reveal(path[0])}
