@@ -3,286 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Melani Arakkal Lazar</title>
+<title>Melani Arakkal Lazar · Robotics, Automation & AI</title>
 <meta name="description" content="Melani Arakkal Lazar: M.Sc. Intelligent Robotics student in Nuremberg. ROS 2, control engineering on robot hardware, computer vision. Open to Werkstudent roles in robotics, automation and AI software.">
 <meta property="og:title" content="Melani Arakkal Lazar · Robotics &amp; Automation Engineer">
-<meta property="og:description" content="ROS 2 navigation and SLAM, control on real hardware, computer vision. Projects, demo videos and CV.">
+<meta property="og:description" content="ROS 2 navigation and SLAM, control on real hardware, computer vision. Projects, demo videos, a robot game and CV.">
 <meta property="og:image" content="https://melani-arakkal-lazar.github.io/assets/og-image.png">
 <meta property="og:url" content="https://melani-arakkal-lazar.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1316);--alt:light-dark(#f2f4f6,#161b1f);--ink:light-dark(#101418,#e9edf0);--mute:light-dark(#56606a,#a3adb6);--line:light-dark(#dde2e7,#2a3238);--acc:#ff5a1f;--acc-ink:light-dark(#c63d0a,#ff8a5c);--blue:light-dark(#12355b,#7fb0e6);--card:light-dark(#ffffff,#1b2126)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f3efe3;--paper:#fffcf3;--ink:#1d2242;--mute:#5b5f78;--line:#d9d3c2;--card:#fffcf3;--alt:#efe9da;--acc:#6b4ce6;--acc-ink:#5a3bd6;--blue:#2563c9;
+--butter:#f7dc86;--lilac:#e6defb;--mint:#dcf1d4;--peach:#fde2cf;--sky:#d8e9fb;--pink:#fbdce7;--sand:#f1e6cd;--teal:#d3eeea;--r:22px;--bd:2px solid var(--ink)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
-h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin-bottom:24px}
-h3{font-size:20px;font-weight:700}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg) radial-gradient(#cfc7b2 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.mono{font-family:Montserrat,system-ui,sans-serif;margin:0;line-height:1.12}
 a{color:var(--acc-ink)}
-img,svg{max-width:100%;display:block}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(40px,5vw,72px);padding-inline:max(5vw,16px)}
-.alt{background:var(--alt)}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
-nav b{flex:none;font-family:Manrope,sans-serif;font-size:17px;white-space:nowrap}
-.links{display:flex;gap:18px;overflow-x:auto;flex:1;scrollbar-width:none}
-.links a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;padding:10px 0}
-.links a:hover{color:var(--acc-ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;border:2px solid var(--acc)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn:hover{filter:brightness(1.05)}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(max-width:720px){nav .btn{display:none}}
-
-.hero{position:relative;overflow:hidden;color:#e9edf0;background:
- radial-gradient(900px 500px at 80% 20%,rgba(255,90,31,.16),transparent 60%),
- linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px,
- linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px,#0f1720}
-.hero .arm{position:absolute;right:-60px;bottom:-40px;width:min(720px,70vw);color:#7fb0e6;opacity:.09;pointer-events:none}
-.hero .band{position:relative}
-.hero .top{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}}
-.kick{color:#ff8a5c;font-weight:600;margin:0 0 10px}
-.hero h1{color:#fff}
-.hero .lead{color:#b8c4ce}
-.hero .avail b{color:#fff}
-.hero .btn.ghost{color:#e9edf0;border-color:#3a4652}
-.lead{font-size:clamp(17px,1.6vw,19px);margin:18px 0 22px;max-width:36em}
-.avail{margin:0 0 26px;padding:12px 16px;border-left:3px solid var(--acc);background:rgba(255,255,255,.04);color:#b8c4ce;font-size:15px;max-width:40em}
-.avail li{padding-left:22px;position:relative}
-.avail li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.demo{margin:0;background:rgba(13,21,28,.85);border:1px solid #2a3642;border-radius:16px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-bottom:10px}
-.dhead b{font-family:Manrope,sans-serif;font-size:17px;color:#fff}.dhead span{color:#8d98a1;font-size:14px}
-#grid{width:100%;display:block;border-radius:8px;touch-action:none;cursor:crosshair}
-.dctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.dctl button{font:600 15px Inter,sans-serif;cursor:pointer}
-.seg{display:inline-flex;border:2px solid #3a4652;border-radius:8px;overflow:hidden}
-.seg button{min-height:40px;padding:0 14px;border:0;background:transparent;color:#b8c4ce}
-.seg button[aria-pressed=true]{background:#e9edf0;color:#0f1720}
-.stats{margin:10px 0 0;font-size:14px;color:#b8c4ce;min-height:1.6em}
-button:focus-visible{outline:3px solid #7fb0e6;outline-offset:2px}
-.hero .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #2a3642;margin-top:clamp(32px,4vw,52px)}
-.hero .facts div{padding:18px 16px 4px 0}
-.hero .facts b{display:block;font-family:Manrope,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:800;color:#ff8a5c}
-.hero .facts span{font-size:14px;color:#9aa7b2}
-@media(max-width:640px){.hero .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.how{position:relative;overflow:hidden;background:var(--bg)}
-.how .gantt{position:absolute;right:-40px;top:20px;width:min(640px,60vw);color:var(--acc);opacity:.07;pointer-events:none}
-.how .wrap{position:relative}
-.sub{color:var(--mute);margin:-12px 0 26px;max-width:44em}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
-.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 18px}
-.steps li::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:var(--acc)}
-.steps li:last-child::after{display:none}
-@media(max-width:900px){.steps li::after{display:none}}
-.steps b{display:block;font-family:Manrope,sans-serif;font-size:18px;margin-bottom:6px}
-.steps span{color:var(--mute);font-size:15px}
-.proj .pic{transition:transform .2s,box-shadow .2s}
-.proj:hover .pic{transform:translateY(-3px);box-shadow:0 14px 40px rgba(16,20,24,.12)}
-@media(prefers-reduced-motion:reduce){.proj .pic{transition:none}.proj:hover .pic{transform:none}}
-#skills{background-color:var(--alt);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23ff5a1f' stroke-opacity='.10' stroke-width='2'%3E%3Cpath d='M0 40h50l20 20h40l20-20h30M40 160v-40l20-20v-40M120 0v30l-20 20M100 160v-30l30-30h30'/%3E%3Ccircle cx='70' cy='60' r='4'/%3E%3Ccircle cx='110' cy='60' r='4'/%3E%3Ccircle cx='60' cy='60' r='0'/%3E%3Ccircle cx='100' cy='130' r='4'/%3E%3Ccircle cx='60' cy='100' r='4'/%3E%3C/svg%3E")}
-.contact{background:radial-gradient(circle at 90% 110%,transparent 0 120px,rgba(255,90,31,.10) 121px 123px,transparent 124px 220px,rgba(255,90,31,.08) 221px 223px,transparent 224px 330px,rgba(255,90,31,.06) 331px 333px,transparent 334px),#101418}
-.pr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px 16px;margin:14px 0}.pr dt{font-weight:700;font-size:14px;color:var(--acc-ink);padding-top:2px}.pr dd{margin:0}
-@media(max-width:520px){.pr{grid-template-columns:minmax(0,1fr);gap:2px}.pr dd{margin-bottom:10px}}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
-.job{border-left:3px solid var(--acc);padding:2px 0 2px 18px;margin-bottom:26px}
-.meta{color:var(--mute);font-size:15px;margin:4px 0 8px}
-ul.b{margin:6px 0 0;padding-left:20px}
-ul.b li{margin:4px 0}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:center;padding-block:clamp(28px,3.5vw,44px);border-top:1px solid var(--line)}
-.proj:first-of-type{border-top:0;padding-top:0}
-.proj:nth-of-type(even) .pic{order:2}
-@media(max-width:800px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .pic{order:0}}
-.pic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;padding:0;list-style:none}
-.tags li{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--alt);border:1px solid var(--line)}
-.res{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0}
-.res b{font-family:Manrope,sans-serif;font-size:26px;font-weight:800;color:var(--acc-ink);display:block;line-height:1.1}
-.res span{font-size:14px;color:var(--mute)}
-.gh{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}
-.gh:hover{text-decoration:underline}
-.bars{display:grid;gap:8px;margin-top:10px}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
-.bar i{display:block;height:14px;border-radius:3px;background:var(--line)}
+img,svg,video{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.page{max-width:1120px;margin:0 auto;padding:18px max(3.5vw,14px) 40px}
+.card{background:var(--paper);border:var(--bd);border-radius:var(--r);padding:clamp(18px,2.6vw,30px);position:relative;box-shadow:0 3px 0 var(--ink)}
+.lbl{font:700 13px Montserrat,sans-serif;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
+/* nav */
+nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:14px;background:var(--paper);border:var(--bd);border-radius:var(--r);padding:10px 16px;box-shadow:0 3px 0 var(--ink)}
+.logo{font:800 20px Montserrat,sans-serif;text-decoration:none;color:var(--ink);flex:none}
+.logo i{color:var(--acc);font-style:normal}
+.tabs{display:flex;gap:4px;margin:0 auto;background:#efe9da;border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:2px solid transparent;background:none;border-radius:11px;padding:7px 18px;font:600 15px Montserrat,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--butter);border-color:var(--ink);color:var(--ink)}
+.soc{display:flex;gap:10px;flex:none}
+.soc a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--ink)}
+.soc a:hover{background:var(--alt)}
+@media(max-width:640px){.soc{display:none}.tabs button{padding:7px 12px}}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:22px}
+.s12{grid-column:span 12}.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}.s8{grid-column:span 8}.s4{grid-column:span 4}
+@media(max-width:860px){.s7,.s5,.s6,.s8,.s4{grid-column:span 12}}
+body[data-f=about] [data-c]:not([data-c~=about]),body[data-f=work] [data-c]:not([data-c~=work]),body[data-f=play] [data-c]:not([data-c~=play]){display:none}
+/* hero */
+.hero{min-height:300px;padding-right:clamp(18px,28%,320px)}
+.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;margin:4px 0 10px}
+.hero h1 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out 1s 2}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
+.tag{font:italic 700 clamp(18px,2.2vw,24px) Montserrat,sans-serif;margin:0 0 16px}
+.hl{background:var(--butter);border:1.5px solid var(--ink);border-radius:8px;padding:1px 8px;font-weight:700;white-space:nowrap}
+.hero p.lead{max-width:40em;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:1.5px solid var(--ink);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--paper)}
+.notes{position:absolute;right:22px;top:-14px;display:flex;gap:6px}
+.note{display:block;width:142px;background:#fff;border:var(--bd);border-radius:12px;padding:20px 14px 14px;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 var(--ink);transform:rotate(5deg);transition:transform .2s;position:relative}
+.note+.note{transform:rotate(-4deg);margin-top:26px;background:#fffbe6}
+.note:hover{transform:rotate(0) translateY(-4px)}
+.note small{display:block;font:700 11px Montserrat,sans-serif;color:var(--mute)}
+.note b{display:block;font:800 15px Montserrat,sans-serif;margin:2px 0 8px}
+.note i{display:block;height:5px;border-radius:3px;background:#dcdde6;margin:5px 0}.note i:nth-of-type(2){width:80%}.note i:nth-of-type(3){width:55%}
+.note::before{content:"";position:absolute;left:50%;top:-12px;width:10px;height:26px;border:2.5px solid var(--ink);border-radius:6px;transform:translateX(-50%) rotate(8deg);background:transparent}
+.bot{position:absolute;right:34px;bottom:18px;width:150px;cursor:pointer;background:none;border:0;padding:0}
+.bot svg{width:100%;height:auto;overflow:visible}
+.bot:hover .arm{animation:hand .6s ease-in-out 2}
+@keyframes hand{50%{transform:rotate(-28deg)}}
+.arm{transform-origin:134px 104px}
+.blink{animation:blink 2s steps(1) infinite}@keyframes blink{50%{fill:#f7dc86}}
+.say{position:absolute;right:120px;bottom:150px;max-width:230px;background:#fff;border:var(--bd);border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:14px;font-weight:600;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+.say.on{opacity:1;transform:none}
+@media(max-width:860px){.hero{padding-right:clamp(18px,2.6vw,30px);padding-bottom:170px}.notes{position:static;margin:16px 0 0;justify-content:flex-start}.note,.note+.note{margin-top:0}.say{right:150px;bottom:110px}}
+/* live photo */
+.live{padding:0;overflow:hidden;min-height:360px}
+.live video{width:100%;height:100%;object-fit:cover;object-position:50% 20%;position:absolute;inset:0}
+.live .badge{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border:1.5px solid var(--ink);border-radius:99px;padding:3px 10px;font:700 12px Montserrat,sans-serif;display:flex;align-items:center;gap:6px}
+.live .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5484d;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.live .cap{position:absolute;left:14px;bottom:14px;right:14px;color:#fff;font:700 15px Montserrat,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;margin:0 0 18px}.kv dt{font:700 14px Montserrat,sans-serif}.kv dd{margin:0;color:#3b3f5c}
+@media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr);gap:0}.kv dd{margin-bottom:8px}}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi div{border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.kpi b{display:block;font:800 clamp(20px,2.2vw,26px) Montserrat,sans-serif}.kpi span{font-size:12.5px;color:var(--mute)}
+@media(max-width:600px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* chat */
+.chat{background:var(--butter);display:flex;flex-direction:column;gap:10px;min-height:330px}
+.msgs{flex:1;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:260px}
+.m{display:flex;gap:8px;align-items:flex-end;animation:pop .35s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.m img{width:30px;height:30px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1.5px solid var(--ink);flex:none}
+.m p{margin:0;background:#fff;border:1.5px solid var(--ink);border-radius:16px 16px 16px 4px;padding:7px 12px;font-weight:600;font-size:15px;max-width:85%}
+.m.me{justify-content:flex-end}.m.me p{background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px}
+.typing p{letter-spacing:3px}
+form.send{display:flex;gap:8px;background:#fff;border:var(--bd);border-radius:99px;padding:5px 5px 5px 16px}
+form.send input{flex:1;border:0;background:none;font:500 15px "Hanken Grotesk",sans-serif;outline:none;color:var(--ink)}
+form.send button{width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
+.chat small{font-size:12.5px;color:#4d4a33}
+/* map */
+.map{padding:0;overflow:hidden;min-height:250px;background:#24434f}
+.map svg{width:100%;height:100%;position:absolute;inset:0}
+.pinlbl{position:absolute;left:50%;top:62%;transform:translateX(-50%);background:#fff;border:var(--bd);border-radius:99px;padding:4px 14px;font:700 14px Montserrat,sans-serif;white-space:nowrap}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;text-align:center;color:var(--mute)}
+.tool span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;border:var(--bd);font:800 15px Montserrat,sans-serif;color:#fff;box-shadow:0 2px 0 var(--ink);transition:transform .15s}
+.tool:hover span{transform:translateY(-3px) rotate(-4deg)}
+/* strip */
+.strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:18px 36px}
+.strip div{text-align:center}
+.strip b{display:block;font:800 clamp(17px,2vw,21px) Montserrat,sans-serif}
+.strip span{font-size:13.5px;color:var(--mute)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,30px);align-items:start}
+.about img{border-radius:16px;border:var(--bd);filter:grayscale(1) contrast(1.05)}
+.about h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:12px}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:300px}}
+.exp h3{font-size:18px}.exp .meta{color:var(--mute);font-size:14.5px;margin:2px 0 6px}
+.exp ul{margin:6px 0 16px;padding-left:18px}.exp li{margin:3px 0}
+.now li{list-style:none;margin:0 0 10px;padding-left:28px;position:relative}
+.now ul{padding:0;margin:0}
+.now li::before{content:attr(data-i);position:absolute;left:0;top:0}
+/* projects */
+.sec{grid-column:span 12;display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:14px}
+.sec h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+.sec p{margin:0;color:var(--mute);max-width:34em;font-size:14.5px}
+.proj{cursor:pointer;display:flex;flex-direction:column;gap:14px;transition:transform .18s,box-shadow .18s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--ink)}
+.proj .vis{background:var(--paper);border:var(--bd);border-radius:16px;padding:12px;overflow:hidden}
+.proj .vis video{border-radius:10px;width:100%}
+.proj h3{font-size:clamp(19px,2vw,23px);font-weight:800}
+.proj .one{margin:0;color:#3b3f5c}
+.proj .meta{font:700 12.5px Montserrat,sans-serif;color:var(--mute)}
+.proj .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:auto}
+.proj .chips li{font-size:12.5px;padding:2px 10px;background:rgba(255,255,255,.7)}
+.open{font:700 14px Montserrat,sans-serif;border:var(--bd);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer}
+.res{display:flex;flex-wrap:wrap;gap:6px 22px}
+.res b{font:800 22px Montserrat,sans-serif;display:block;line-height:1.1}
+.res span{font-size:13px;color:var(--mute)}
+.det{display:none}
+.bars{display:grid;gap:6px;margin-top:8px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:12px;border-radius:3px;background:#cfc8b5}
 .bar.me i{background:var(--acc)}
 .bar em{font-style:normal;text-align:right;color:var(--mute)}
-.note{font-size:14px;color:var(--mute);max-width:60em;margin:-8px 0 28px}
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
-@media(max-width:800px){.more{grid-template-columns:minmax(0,1fr)}}
-.more div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.more p{margin:6px 0 0;font-size:15px;color:var(--mute)}
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
-@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}}
-.skills h3{font-size:17px;margin-bottom:8px}
-.skills p{margin:0;color:var(--mute)}
-.contact{background:#101418;color:#e9edf0}
-.contact a{color:#ff8a5c}
-.contact .lead{color:#b8c1c9}
-.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 28px}
-@media(max-width:720px){.cl{grid-template-columns:minmax(0,1fr)}}
-.cl div{border:1px solid #2d363d;border-radius:12px;padding:16px}
-.cl span{display:block;font-size:14px;color:#9aa5ae}
-.cl a{font-weight:600;overflow-wrap:anywhere}
-footer{background:#101418;color:#8d98a1;font-size:14px;padding:18px max(5vw,16px);border-top:1px solid #2d363d}
-svg text{font-family:Inter,sans-serif}
-.halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.cap{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+svg text{font-family:"Hanken Grotesk",sans-serif}
 .sv-ink{fill:var(--ink)}.sv-mute{fill:var(--mute)}.sv-acc{fill:var(--acc)}.sv-blue{fill:var(--blue)}
-.me .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
-.me figure{margin:0;position:relative}
-.me img{display:block;width:100%;height:auto;border-radius:18px;filter:grayscale(1) contrast(1.05);box-shadow:0 24px 60px rgba(0,0,0,.18)}
-.me figure::after{content:"";position:absolute;left:-14px;bottom:-14px;width:46%;height:46%;border-left:4px solid var(--acc);border-bottom:4px solid var(--acc);border-radius:0 0 0 18px;pointer-events:none}
-.me .quote{font-family:Manrope,Inter,sans-serif;font-size:clamp(24px,2.8vw,34px);font-weight:800;line-height:1.2;margin:0 0 20px}
-.me .quote em{font-style:normal;color:var(--acc-ink)}
-.me ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
-.me li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
-@media(max-width:800px){.me .wrap{grid-template-columns:minmax(0,1fr)}.me figure{max-width:420px}}
+/* dialog */
+dialog{border:var(--bd);border-radius:var(--r);padding:0;max-width:min(760px,94vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+dialog::backdrop{background:rgba(29,34,66,.45);backdrop-filter:blur(3px)}
+dialog .in{padding:clamp(20px,3vw,32px);max-height:86vh;overflow:auto}
+dialog h3{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 40px 6px 0}
+dialog .x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:var(--bd);background:#fff;cursor:pointer;font:700 18px Montserrat,sans-serif}
+ul.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0}ul.tags li{border:1.5px solid var(--ink);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;background:#fff}
+dl.pr{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px 16px;margin:16px 0}
+dl.pr dt{font:700 14px Montserrat,sans-serif;color:var(--acc-ink)}dl.pr dd{margin:0}
+@media(max-width:520px){dl.pr{grid-template-columns:minmax(0,1fr);gap:2px}dl.pr dd{margin-bottom:10px}}
+.gh{display:inline-flex;gap:8px;align-items:center;margin-top:8px;font:700 15px Montserrat,sans-serif;background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:9px 18px}
+/* game */
+.game{background:#e7e1fb}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:end;margin-bottom:14px}
+.ghead h2{font-size:clamp(24px,3vw,34px);font-weight:800}
+.ghead p{margin:4px 0 0;max-width:38em}
+.gwrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:760px){.gwrap{grid-template-columns:minmax(0,1fr)}}
+#gc{width:100%;border:var(--bd);border-radius:14px;background:#1d2242;touch-action:none;display:block}
+#gc:focus-visible{outline:4px solid var(--butter)}
+.side{display:flex;flex-direction:column;gap:12px}
+.hud{background:#fff;border:var(--bd);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hud div b{display:block;font:800 24px Montserrat,sans-serif}.hud div span{font-size:12.5px;color:var(--mute)}
+.pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center}
+.pad button{border:var(--bd);background:#fff;border-radius:12px;font:800 20px Montserrat,sans-serif;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.pad button:active{transform:translateY(2px);box-shadow:none}
+.pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.gbtn{display:flex;flex-wrap:wrap;gap:8px}
+.gbtn button{flex:1 1 auto;border:var(--bd);border-radius:99px;padding:8px 12px;font:700 14px Montserrat,sans-serif;cursor:pointer;background:#fff;white-space:nowrap}
+.gbtn button.pri{background:var(--ink);color:#fff}
+.gmsg{min-height:3em;font-weight:600;margin:0;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{border:1.5px solid var(--ink);border-radius:14px;padding:12px;background:#fff;counter-increment:s}
+.steps b{display:block;font:800 16px Montserrat,sans-serif;margin-bottom:4px}
+.steps b::before{content:counter(s) " ";color:var(--acc)}
+.steps span{font-size:14px;color:var(--mute)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 26px}
+@media(max-width:760px){.sk{grid-template-columns:minmax(0,1fr)}}
+.sk h3{font-size:15.5px;margin-bottom:4px}.sk p{margin:0;color:var(--mute);font-size:14.5px}
+.edu h3{font-size:17px}.edu p{margin:2px 0 14px;color:var(--mute);font-size:14.5px}
+.end{background:var(--ink);color:#fff;text-align:center;padding:clamp(28px,5vw,56px)}
+.end h2{font-size:clamp(28px,4vw,46px);font-weight:800;margin-bottom:10px}
+.end p{color:#c9cce0;margin:0 0 20px}
+.end .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.end a.b{border:2px solid #fff;border-radius:99px;padding:10px 20px;font:700 15px Montserrat,sans-serif;color:#fff;text-decoration:none}
+.end a.b.y{background:var(--butter);color:var(--ink);border-color:var(--butter)}
+footer{text-align:center;color:var(--mute);font-size:13.5px;margin-top:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
-<body>
-
-<nav aria-label="Sections">
-  <div class="wrap">
-    <b>Melani Arakkal Lazar</b>
-    <div class="links">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#how">Approach</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
-    </div>
-    <a class="btn" href="assets/CV_Melani_Arakkal_Lazar_Robotics_AI.pdf">Download CV</a>
+<body data-f="all">
+<div class="page">
+<nav aria-label="Main">
+  <a class="logo" href="#top">melani<i>.</i></a>
+  <div class="tabs" role="group" aria-label="Filter">
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="about">About</button><button aria-pressed="false" data-f="work">Work</button><button aria-pressed="false" data-f="play">Play</button>
+  </div>
+  <div class="soc">
+    <a href="https://www.linkedin.com/in/melani-arakkal-lazar" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.9-1.6c3 0 3.5 2 3.5 4.6V19Z"/></svg></a>
+    <a href="mailto:melaniarakkallazar1624@gmail.com" aria-label="Email"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    <a href="https://github.com/melani-arakkal-lazar" aria-label="GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
   </div>
 </nav>
 
-<header class="hero" id="about">
-  <svg class="arm" viewBox="0 0 600 600" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="170" y="520" width="200" height="40" rx="6"/><rect x="215" y="470" width="110" height="50" rx="10"/>
-      <circle cx="270" cy="450" r="34"/><circle cx="270" cy="450" r="12"/>
-      <path d="M250 425 L330 220 M292 437 L372 232"/>
-      <circle cx="352" cy="222" r="30"/><circle cx="352" cy="222" r="10"/>
-      <path d="M372 200 L500 150 M380 240 L508 190"/>
-      <circle cx="510" cy="168" r="22"/><path d="M528 150 L560 120 M532 182 L570 186 M560 120 L578 132 M570 186 L586 172"/>
-      <path d="M150 560 H400 M120 580 H430" opacity=".6"/>
-    </g>
-  </svg>
-  <div class="band">
-    <div class="wrap top">
-      <div>
-        <p class="kick">M.Sc. Intelligent Robotics · TH Deggendorf</p>
-        <h1>Melani Arakkal Lazar</h1>
-        <p class="lead">I design, build and test autonomous robot systems: ROS 2 navigation and SLAM, model-based control on embedded hardware, and computer vision. My background in business analysis means I work from clear requirements and deliver documented, verified results.</p>
-        <p class="avail"><b>Open to working-student positions (Werkstudent)</b> in robotics, automation, AI software and technical project management · Nuremberg, Erlangen, Fürth · up to 20 h/week, full-time in semester breaks · available now</p>
-        <div class="cta">
-          <a class="btn" href="assets/CV_Melani_Arakkal_Lazar_Robotics_AI.pdf">Download CV (PDF)</a>
-          <a class="btn ghost" href="https://github.com/melani-arakkal-lazar">GitHub</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/melani-arakkal-lazar">LinkedIn</a>
-        </div>
-      </div>
-      <figure class="demo" aria-labelledby="dcap">
-        <div class="dhead">
-          <b id="dcap">Interactive: A* path planning</b>
-          <span>Draw walls or drag the goal; the robot replans</span>
-        </div>
-        <canvas id="grid" aria-label="Interactive grid maze. Click or drag to draw walls; the robot plans a path with A* and drives to the blue goal."></canvas>
-        <div class="dctl">
-          <button id="run" class="btn">Run robot</button>
-          <div class="seg" role="group" aria-label="Planner">
-            <button id="pa" aria-pressed="true">A*</button><button id="pd" aria-pressed="false">Dijkstra</button>
-          </div>
-          <button id="maze" class="btn ghost">New maze</button>
-          <button id="clr" class="btn ghost">Clear walls</button>
-        </div>
-        <p class="stats" id="stats" aria-live="polite">&nbsp;</p>
-      </figure>
-    </div>
-    <div class="wrap facts">
-      <div><b>ROS 2</b><span>navigation, SLAM, multi-robot</span></div>
-      <div><b>LQR · PD</b><span>controllers on Arduino hardware</span></div>
-      <div><b>35×</b><span>faster planning than grid A* (maze project, 30 simulation runs)</span></div>
-      <div><b>English C2</b><span>German B1, in progress</span></div>
-    </div>
+<main class="grid" id="top">
+
+<section class="card hero s12" data-c="about work">
+  <p class="lbl">Robotics · Automation · AI</p>
+  <h1>Hi, I'm Melani <span class="wave" aria-hidden="true">👋</span></h1>
+  <p class="tag">From requirements to working robots.</p>
+  <p class="lead"><span class="hl">M.Sc. Intelligent Robotics</span> student at TH Deggendorf who designs, builds and tests autonomous robots: ROS 2 navigation and SLAM, model-based control on real hardware and computer vision. Business-analyst background, so I start from clear requirements and finish with verified results.</p>
+  <ul class="chips"><li>Open to Werkstudent roles</li><li>Nuremberg · Erlangen · Fürth</li><li>Up to 20 h/week</li><li>English C2 · German B1</li></ul>
+  <div class="notes">
+    <a class="note" href="assets/CV_Melani_Arakkal_Lazar_Robotics_AI.pdf"><small>Robotics · Automation · AI</small><b>CV (PDF)</b><i></i><i></i><i></i></a>
+    <a class="note" href="assets/CV_Melani_Arakkal_Lazar_Project_Management.pdf"><small>Technical PM</small><b>CV (PDF)</b><i></i><i></i><i></i></a>
   </div>
-</header>
-
-
-
-<section class="band me" id="me">
-  <div class="wrap">
-    <figure><img src="assets/melani-portrait.jpg" alt="Portrait of Melani Arakkal Lazar" width="800" height="817" loading="lazy"></figure>
-    <div>
-      <p class="kick">A bit about me</p>
-      <p class="quote">From requirements to <em>working robots.</em></p>
-      <p>I moved from India to Germany in March 2025 for my M.Sc. in Intelligent Robotics at TH Deggendorf (Campus Cham), and I live in Nuremberg.</p>
-      <p>In my labs I've taken projects from code to hardware: a TurtleBot3 that solves a real maze, LQR and PD controllers on Arduino robots, and sensor systems on a Raspberry Pi 5. Next goal: a working-student role where I can do the same on real products.</p>
-      <ul><li>Based in Nuremberg</li><li>English C2</li><li>German B1, learning</li><li>Hands-on with real robots</li></ul>
-    </div>
-  </div>
+  <button class="bot" id="bot" aria-label="Robot assistant: click for a robot fact">
+    <svg viewBox="0 0 160 160" aria-hidden="true">
+      <line x1="80" y1="22" x2="80" y2="40" stroke="#1d2242" stroke-width="4"/>
+      <circle cx="80" cy="18" r="7" fill="#e5484d" stroke="#1d2242" stroke-width="3" class="blink"/>
+      <rect x="34" y="40" width="92" height="66" rx="20" fill="#fffcf3" stroke="#1d2242" stroke-width="4"/>
+      <rect x="46" y="52" width="68" height="40" rx="14" fill="#1d2242"/>
+      <circle cx="66" cy="72" r="9" fill="#fff"/><circle cx="94" cy="72" r="9" fill="#fff"/>
+      <circle id="p1" cx="66" cy="72" r="4.5" fill="#1d2242"/><circle id="p2" cx="94" cy="72" r="4.5" fill="#1d2242"/>
+      <path d="M72 86 q8 5 16 0" stroke="#f7dc86" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="50" y="110" width="60" height="34" rx="10" fill="#e6defb" stroke="#1d2242" stroke-width="4"/>
+      <circle cx="80" cy="127" r="6" fill="#6b4ce6"/>
+      <g class="arm"><path d="M110 120 L136 104 L146 84" stroke="#1d2242" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="147" cy="80" r="6" fill="#f7dc86" stroke="#1d2242" stroke-width="3"/></g>
+      <path d="M50 122 L30 136" stroke="#1d2242" stroke-width="5" stroke-linecap="round"/>
+      <rect x="54" y="144" width="18" height="10" rx="4" fill="#1d2242"/><rect x="88" y="144" width="18" height="10" rx="4" fill="#1d2242"/>
+    </svg>
+  </button>
+  <p class="say" id="say" aria-live="polite"></p>
 </section>
 
-<section class="band alt" id="experience">
-  <div class="wrap two">
-    <div>
-      <h2>Professional experience</h2>
-      <div class="job">
-        <h3>Business Analyst</h3>
-        <p class="meta">Naval Incorporate · Kochi, India · 2024 – 03/2025</p>
-        <ul class="b">
-          <li>Analysed business and operational data to support decisions.</li>
-          <li>Documented requirements and translated business needs into structured project specifications.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Internships in India</h3>
-        <p class="meta">Python &amp; IoT, LCC · Digital Forensics, Federal Academy for Cyber Education</p>
-      </div>
-    </div>
-    <div>
-      <h2>Core competencies</h2>
-      <ul class="b" style="font-size:17px">
-        <li><b>Robot software that runs:</b> ROS 2 nodes, launch files and SLAM set-ups for single and multi-robot systems in Gazebo.</li>
-        <li><b>Control on real hardware:</b> system identification from logged data, PD and LQR with observer in C++ on Arduino.</li>
-        <li><b>Computer vision:</b> OpenCV pipelines and CNN / U-Net models in TensorFlow/Keras.</li>
-        <li><b>Structured work:</b> requirements, verification tests, benchmarks and clear technical reports, from my analyst job and every M.Sc. project.</li>
-      </ul>
-    </div>
-  </div>
+<section class="card live s5" data-c="about">
+  <video src="assets/melani-live.mp4" poster="assets/melani-live.jpg" autoplay muted loop playsinline aria-label="Short clip of Melani smiling on a snowy day"></video>
+  <span class="badge">Live</span>
+  <span class="cap">First snow in Germany, still smiling ❄</span>
 </section>
 
-<section class="band how" id="how">
-  <svg class="gantt" viewBox="0 0 600 260" aria-hidden="true">
-    <g fill="currentColor"><rect x="20" y="20" width="160" height="22" rx="4"/><rect x="140" y="60" width="200" height="22" rx="4"/><rect x="300" y="100" width="140" height="22" rx="4"/><rect x="400" y="140" width="170" height="22" rx="4"/><rect x="250" y="180" width="320" height="22" rx="4"/></g>
-    <g stroke="currentColor" stroke-width="1" opacity=".6"><path d="M20 230 H580 M120 10 V230 M240 10 V230 M360 10 V230 M480 10 V230"/></g>
-  </svg>
-  <div class="wrap">
-    <h2>Engineering approach</h2>
-    <p class="sub">The same delivery cycle I used as a business analyst and apply in every engineering project.</p>
-    <ol class="steps">
-      <li><b>Requirements</b><span>Turn the task into a checklist. Multi-robot V2V: every requirement met.</span></li>
-      <li><b>Model and design</b><span>Identify the system from data. Cart rig: least-squares fits of step responses.</span></li>
-      <li><b>Build</b><span>ROS 2 nodes in Python, controllers in C++ on Arduino.</span></li>
-      <li><b>Verify</b><span>Measure against metrics. Maze robot: 30 simulation runs, zero deadlocks.</span></li>
-      <li><b>Report</b><span>Technical reports, a scientific poster and presentations.</span></li>
-    </ol>
-  </div>
+<section class="card s7 facts" data-c="about work">
+  <p class="lbl">At a glance</p>
+  <dl class="kv">
+    <dt>Role wanted</dt><dd>Werkstudent: robotics, automation, AI software or technical project management</dd>
+    <dt>Availability</dt><dd>From now · up to 20 h/week in lectures, full-time in semester breaks</dd>
+    <dt>Location</dt><dd>Nuremberg · on site or hybrid in Nuremberg, Erlangen, Fürth, Herzogenaurach</dd>
+    <dt>Studies</dt><dd>M.Sc. Intelligent Robotics, TH Deggendorf · expected 03/2028</dd>
+    <dt>Languages</dt><dd>English C2 · German B1 (in progress)</dd>
+  </dl>
+  <div class="kpi"><div><b>8</b><span>documented projects</span></div><div><b>3</b><span>robots in one convoy</span></div><div><b>0.04 s</b><span>maze path planning (sim)</span></div><div><b>95.7%</b><span>CNN validation accuracy</span></div></div>
 </section>
 
-<section class="band" id="projects">
-  <div class="wrap">
-    <h2>Selected projects</h2>
-    <p class="note">M.Sc. and B.Tech. engineering projects. Repositories hold documented 2026 reimplementations of the code with tests; results quoted here come from the original project reports.</p>
+<div class="sec" data-c="work"><h2>Projects</h2><p>Tap a card for the details. Repositories hold documented 2026 rebuilds of the code; results come from the original project reports.</p></div>
 
-    <article class="proj">
-      <div class="pic">
-        <svg viewBox="0 0 520 300" role="img" aria-label="Three robots in a convoy sharing their poses over V2V topics">
+<article class="card proj s6" data-c="work" tabindex="0" style="background:var(--sky)" aria-label="Multi-Robot Cooperation with SLAM and V2V Communication: open details">
+  <div class="vis"><svg viewBox="0 0 520 300" role="img" aria-label="Three robots in a convoy sharing their poses over V2V topics">
           <rect width="520" height="300" fill="none"/>
           <path d="M20 220 C140 170 260 250 500 170" stroke="var(--line)" stroke-width="40" fill="none" stroke-linecap="round"/>
           <g>
@@ -305,39 +287,37 @@ svg text{font-family:Inter,sans-serif}
           <rect x="16" y="16" width="150" height="62" rx="8" fill="var(--alt)" stroke="var(--line)"/>
           <text x="28" y="40" font-size="13" class="sv-ink" font-weight="600">slam_toolbox per robot</text>
           <text x="28" y="62" font-size="13" class="sv-mute">maps in one world frame</text>
-        </svg>
-      </div>
-      <div>
+        </svg></div>
+  <div><p class="meta">M.Sc. project · 12/2026</p><h3>Multi-Robot Cooperation with SLAM and V2V Communication</h3></div>
+  <p class="one">Three TurtleBot3 robots map together and drive as a convoy, sharing poses over V2V.</p>
+  <div class="res"><div><b>3 robots</b><span>own SLAM map each</span></div><div><b>All</b><span>requirements met</span></div></div>
+  <div class="row"><ul class="chips"><li>ROS 2</li><li>SLAM</li><li>Multi-robot</li></ul><span style="display:flex;gap:6px"><a class="open" style="text-decoration:none;color:var(--ink)" href="https://github.com/melani-arakkal-lazar/multi-robot-v2v-slam-ros2">GitHub ↗</a><button class="open" type="button">Details</button></span></div>
+  <div class="det">
         <h3>Multi-Robot Cooperation with SLAM and V2V Communication</h3>
         <p class="meta">M.Sc. project · 12/2026</p>
         <ul class="tags"><li>ROS 2 Jazzy</li><li>Gazebo Harmonic</li><li>slam_toolbox</li><li>TurtleBot3</li><li>Python</li></ul>
         <dl class="pr"><dt>Challenge</dt><dd>Coordinate several mobile robots that each map their surroundings and must drive together safely.</dd><dt>What I built</dt><dd>A ROS 2 Jazzy system of three TurtleBot3 robots in Gazebo: one slam_toolbox per robot with maps aligned in a shared world frame, pose sharing over V2V topics, and a leader-follower convoy with 0.6 m spacing, collision avoidance and leader switching by one command.</dd><dt>Outcome</dt><dd>All project requirements met: three robots mapping, sharing poses and driving as a convoy that reorders itself.</dd></dl>
         <div class="res"><div><b>3 robots</b><span>own SLAM map each</span></div><div><b>All</b><span>requirements met</span></div></div>
-        <a class="gh" href="https://github.com/melani-arakkal-lazar/multi-robot-v2v-slam-ros2">View on GitHub →</a>
+        <a class="gh" href="https://github.com/melani-arakkal-lazar/multi-robot-v2v-slam-ros2">Code on GitHub →</a>
       </div>
-    </article>
-
-    <article class="proj">
-      <div class="pic">
-        <video src="assets/maze-robot.mp4" poster="assets/maze-robot-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="TurtleBot3 driving through a physical maze in the lab" style="width:100%;border-radius:8px;display:block;background:#000"></video>
-        <p class="cap" style="margin:6px 0 16px">TurtleBot3 driving through the lab maze (2× speed).</p>
-        <p style="margin:0 0 6px;font-weight:600">Average planning time, 30 Gazebo runs</p>
-        <div class="bars" id="bars"></div>
-        <p class="cap">Lower is better. From the original project report (Gazebo simulation, 30 runs); zero deadlocks for graph A*.</p>
-      </div>
-      <div>
+</article>
+<article class="card proj s6" data-c="work" tabindex="0" style="background:var(--butter)" aria-label="Vision-Based Maze Solving with AI Path Planning: open details">
+  <div class="vis"><video src="assets/maze-robot.mp4" poster="assets/maze-robot-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="TurtleBot3 driving through a physical maze in the lab"></video><p class="cap">Real lab maze, 2× speed</p></div>
+  <div><p class="meta">M.Sc. project · 2026</p><h3>Vision-Based Maze Solving with AI Path Planning</h3></div>
+  <p class="one">A TurtleBot3 finds its way through an unknown maze: no prior map, no remote control.</p>
+  <div class="res"><div><b>0.04 s</b><span>average planning time</span></div><div><b>35×</b><span>faster than grid A* (simulation)</span></div><div><b>0</b><span>deadlocks in 30 simulation runs</span></div></div>
+  <div class="row"><ul class="chips"><li>ROS 2</li><li>LiDAR</li><li>A*</li><li>OpenCV</li></ul><span style="display:flex;gap:6px"><a class="open" style="text-decoration:none;color:var(--ink)" href="https://github.com/melani-arakkal-lazar/vision-based-maze-solving-ros2">GitHub ↗</a><button class="open" type="button">Details</button></span></div>
+  <div class="det">
         <h3>Vision-Based Maze Solving with AI Path Planning</h3>
         <p class="meta">M.Sc. project · 2026</p>
         <ul class="tags"><li>ROS 2</li><li>Gazebo</li><li>Cartographer SLAM</li><li>LiDAR</li><li>OpenCV</li><li>A*</li></ul>
-        <dl class="pr"><dt>Challenge</dt><dd>Navigate an unknown maze quickly and reliably, without the training effort and instability of learning-based planners.</dd><dt>What I built</dt><dd>LiDAR PD wall following for exploration, junction detection that turns openings into waypoints, Cartographer SLAM, A* on a sparse topological graph instead of the full grid, and OpenCV goal detection, coordinated by a mission state machine. PD gains tuned from verification test results; run on a TurtleBot3 in a physical lab maze.</dd></dl>
-        <div class="res"><div><b>0.04 s</b><span>average planning time</span></div><div><b>35×</b><span>faster than grid A*</span></div><div><b>0</b><span>deadlocks in 30 simulation runs</span></div></div>
-        <a class="gh" href="https://github.com/melani-arakkal-lazar/vision-based-maze-solving-ros2">View on GitHub →</a>
+        <p style="margin:14px 0 0;font-weight:700">Average planning time, 30 Gazebo simulation runs</p><div class="bars" id="bars"></div><p class="cap">Lower is better. From the original project report.</p><dl class="pr"><dt>Challenge</dt><dd>Navigate an unknown maze quickly and reliably, without the training effort and instability of learning-based planners.</dd><dt>What I built</dt><dd>LiDAR PD wall following for exploration, junction detection that turns openings into waypoints, Cartographer SLAM, A* on a sparse topological graph instead of the full grid, and OpenCV goal detection, coordinated by a mission state machine. PD gains tuned from verification test results; run on a TurtleBot3 in a physical lab maze.</dd></dl>
+        <div class="res"><div><b>0.04 s</b><span>average planning time</span></div><div><b>35×</b><span>faster than grid A* (simulation)</span></div><div><b>0</b><span>deadlocks in 30 simulation runs</span></div></div>
+        <a class="gh" href="https://github.com/melani-arakkal-lazar/vision-based-maze-solving-ros2">Code on GitHub →</a>
       </div>
-    </article>
-
-    <article class="proj">
-      <div class="pic">
-        <svg viewBox="0 0 520 260" role="img" aria-label="Feedback loop: LQR controller drives the cart, an observer estimates velocity from the distance sensor">
+</article>
+<article class="card proj s6" data-c="work" tabindex="0" style="background:var(--peach)" aria-label="Control Engineering on Robot Hardware: open details">
+  <div class="vis"><svg viewBox="0 0 520 260" role="img" aria-label="Feedback loop: LQR controller drives the cart, an observer estimates velocity from the distance sensor">
           <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
           <g fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)">
             <path d="M30 90 H82"/><path d="M114 90 H170"/><path d="M290 90 H340"/><path d="M450 90 H500 V200 H422"/><path d="M280 200 H98 V108"/>
@@ -357,19 +337,20 @@ svg text{font-family:Inter,sans-serif}
                     <text x="492" y="150" font-size="12" class="sv-mute" text-anchor="end">ultrasonic / IMU</text>
           <text x="110" y="192" font-size="12" class="sv-mute">state estimate</text>
           <text x="20" y="250" font-size="13" class="sv-mute">Model from least-squares fits of logged step responses</text>
-        </svg>
-      </div>
-      <div>
+        </svg></div>
+  <div><p class="meta">M.Sc. project · WS 2026/27</p><h3>Control Engineering on Robot Hardware</h3></div>
+  <p class="one">LQR, PD and observers in C++ on real Arduino robots, from system identification to tuning.</p>
+  
+  <div class="row"><ul class="chips"><li>LQR</li><li>Arduino</li><li>C++</li></ul><span style="display:flex;gap:6px"><button class="open" type="button">Details</button></span></div>
+  <div class="det">
         <h3>Control Engineering on Robot Hardware</h3>
         <p class="meta">M.Sc. project · WS 2026/27</p>
         <ul class="tags"><li>Python (NumPy, Jupyter)</li><li>C++ on Arduino</li><li>Ultrasonic and IMU sensors</li><li>DC motors</li></ul>
         <dl class="pr"><dt>Challenge</dt><dd>Make real, imperfect hardware (friction, delay, noisy sensors) follow a target precisely.</dd><dt>What I built</dt><dd>System identification on a cart rig from logged step responses (least-squares fits of friction, time constant and delay, validated in simulation); finite-difference, Luenberger and Kalman velocity estimators; P/PD control and a discrete LQR with observer and friction compensation in C++ on Arduino; a 200 Hz PD balance loop for a self-balancing robot.</dd><dt>Outcome</dt><dd>Controllers compared on settling time, overshoot and steady-state error, and documented in technical reports.</dd></dl>
         </div>
-    </article>
-
-    <article class="proj">
-      <div class="pic">
-        <svg viewBox="0 0 520 260" role="img" aria-label="AutoRace track with five missions">
+</article>
+<article class="card proj s6" data-c="work" tabindex="0" style="background:var(--mint)" aria-label="Autonomous Driving: TurtleBot AutoRace: open details">
+  <div class="vis"><svg viewBox="0 0 520 260" role="img" aria-label="AutoRace track with five missions">
           <path d="M70 200 C40 120 90 50 190 50 H330 C440 50 480 110 470 160 C460 220 400 230 330 210 H200 C140 210 100 240 70 200 Z" fill="none" stroke="var(--ink)" stroke-width="34" stroke-linejoin="round"/>
           <path d="M70 200 C40 120 90 50 190 50 H330 C440 50 480 110 470 160 C460 220 400 230 330 210 H200 C140 210 100 240 70 200 Z" fill="none" stroke="#ffd84a" stroke-width="2" stroke-dasharray="10 8"/>
           <g font-size="13" font-weight="600" class="sv-ink">
@@ -381,33 +362,34 @@ svg text{font-family:Inter,sans-serif}
             <rect x="160" y="190" width="70" height="40" rx="18" fill="var(--blue)" opacity=".55"/><text x="196" y="174" text-anchor="middle">tunnel</text>
           </g>
           <g transform="translate(300 50)"><circle r="13" fill="#2b2f33"/><circle r="5" fill="#ff5a1f"/></g>
-        </svg>
-      </div>
-      <div>
+        </svg></div>
+  <div><p class="meta">M.Sc. project</p><h3>Autonomous Driving: TurtleBot AutoRace</h3></div>
+  <p class="one">Five self-driving missions on a TurtleBot: lights, intersection, construction, crossing, tunnel.</p>
+  
+  <div class="row"><ul class="chips"><li>ROS 2</li><li>OpenCV</li><li>Python</li></ul><span style="display:flex;gap:6px"><a class="open" style="text-decoration:none;color:var(--ink)" href="https://github.com/melani-arakkal-lazar/turtlebot-autorace">GitHub ↗</a><button class="open" type="button">Details</button></span></div>
+  <div class="det">
         <h3>Autonomous Driving: TurtleBot AutoRace</h3>
         <p class="meta">M.Sc. project</p>
         <ul class="tags"><li>ROS 2</li><li>TurtleBot3</li><li>OpenCV</li><li>Python</li><li>Gazebo</li></ul>
         <dl class="pr"><dt>Challenge</dt><dd>Drive a small autonomous vehicle through a course with traffic rules and obstacles.</dd><dt>What I built</dt><dd>Camera-based perception and control in ROS: HSV colour masks and circle detection for traffic lights, sign-based intersection decisions, an overtaking state machine for the construction zone, gate detection at the level crossing, and map-based navigation through the tunnel, with PD lane following in between.</dd><dt>Outcome</dt><dd>All five AutoRace missions completed: traffic lights, intersection, construction zone, level crossing and tunnel.</dd></dl>
-        <a class="gh" href="https://github.com/melani-arakkal-lazar/turtlebot-autorace">View on GitHub →</a>
+        <a class="gh" href="https://github.com/melani-arakkal-lazar/turtlebot-autorace">Code on GitHub →</a>
       </div>
-    </article>
-
-    <article class="proj">
-      <div class="pic">
-        <video src="assets/traffic-sim.mp4" poster="assets/traffic-sim-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AnyLogic 3D simulation of a four-way intersection with adaptive traffic lights" style="width:100%;border-radius:8px;display:block;background:#c8c8c8"></video>
-        <p class="cap" style="margin:6px 0 0">AnyLogic 3D run of the intersection (2× speed).</p>
-      </div>
-      <div>
+</article>
+<article class="card proj s6" data-c="work" tabindex="0" style="background:var(--pink)" aria-label="Smart Traffic Intersection: Adaptive Signals with Ambulance Priority: open details">
+  <div class="vis"><video src="assets/traffic-sim.mp4" poster="assets/traffic-sim-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AnyLogic 3D simulation of a four-way intersection with adaptive traffic lights"></video><p class="cap">AnyLogic 3D run, 2× speed</p></div>
+  <div><p class="meta">M.Sc. project · 2026</p><h3>Smart Traffic Intersection: Adaptive Signals with Ambulance Priority</h3></div>
+  <p class="one">Adaptive traffic lights in AnyLogic that clear the way for ambulances over V2I.</p>
+  
+  <div class="row"><ul class="chips"><li>AnyLogic</li><li>Simulation</li><li>V2I</li></ul><span style="display:flex;gap:6px"><button class="open" type="button">Details</button></span></div>
+  <div class="det">
         <h3>Smart Traffic Intersection: Adaptive Signals with Ambulance Priority</h3>
         <p class="meta">M.Sc. project · 2026</p>
         <ul class="tags"><li>AnyLogic</li><li>Agent-based simulation</li><li>Java</li><li>V2I</li><li>Excel</li></ul>
         <dl class="pr"><dt>Challenge</dt><dd>Cut waiting times at a busy 4-way intersection while giving emergency vehicles a guaranteed path.</dd><dt>What I built</dt><dd>An agent-based AnyLogic model with cars, ambulances and a controller agent. Green goes to the longest queue; green time grows with the queue (minimum green + 2 s per waiting car, capped); a 30 s starvation limit keeps every approach served; a 2 s all-red phase clears the box. Ambulances request priority over V2I and the controller holds or switches green until they have crossed.</dd><dt>Outcome</dt><dd>Adaptive signal plan verified in structured test cycles, with results tracked in Excel.</dd></dl>
         </div>
-    </article>
-
-    <article class="proj">
-      <div class="pic">
-        <svg viewBox="0 0 520 250" role="img" aria-label="U-Net encoder-decoder with skip connections">
+</article>
+<article class="card proj s6" data-c="work" tabindex="0" style="background:var(--lilac)" aria-label="Pet (Cat &amp; Dog) Segmentation with U-Net: open details">
+  <div class="vis"><svg viewBox="0 0 520 250" role="img" aria-label="U-Net encoder-decoder with skip connections">
           <g fill="var(--blue)">
             <rect x="30" y="30" width="22" height="120"/><rect x="90" y="70" width="26" height="90"/><rect x="154" y="105" width="30" height="64"/><rect x="222" y="135" width="34" height="44"/>
           </g>
@@ -421,20 +403,21 @@ svg text{font-family:Inter,sans-serif}
           <text x="380" y="226" text-anchor="middle" font-size="14" font-weight="700" class="sv-acc">decoder</text>
           <text x="260" y="50" text-anchor="middle" font-size="13" class="sv-mute">skip connections keep fine fur edges</text>
           <text x="30" y="20" font-size="13" class="sv-ink">image</text><text x="490" y="20" font-size="13" class="sv-ink" text-anchor="end">pet mask</text>
-        </svg>
-      </div>
-      <div>
+        </svg></div>
+  <div><p class="meta">M.Sc. project · 10/2025 – 12/2025</p><h3>Pet (Cat &amp; Dog) Segmentation with U-Net</h3></div>
+  <p class="one">Pixel-perfect cat and dog masks with a U-Net in TensorFlow.</p>
+  
+  <div class="row"><ul class="chips"><li>U-Net</li><li>TensorFlow</li><li>Vision</li></ul><span style="display:flex;gap:6px"><a class="open" style="text-decoration:none;color:var(--ink)" href="https://github.com/melani-arakkal-lazar/unet-pet-segmentation">GitHub ↗</a><button class="open" type="button">Details</button></span></div>
+  <div class="det">
         <h3>Pet (Cat &amp; Dog) Segmentation with U-Net</h3>
         <p class="meta">M.Sc. project · 10/2025 – 12/2025</p>
         <ul class="tags"><li>TensorFlow / Keras</li><li>U-Net</li><li>OpenCV</li><li>Oxford-IIIT Pet</li></ul>
         <dl class="pr"><dt>Challenge</dt><dd>Separate animals from cluttered backgrounds pixel by pixel, with limited labelled data.</dd><dt>What I built</dt><dd>A U-Net encoder-decoder in TensorFlow/Keras on the Oxford-IIIT Pet dataset, with augmentation (rotation, flipping, scaling) and evaluation by IoU and pixel accuracy.</dd><dt>Outcome</dt><dd>Method, evaluation and outlook presented on a scientific poster.</dd></dl>
-        <a class="gh" href="https://github.com/melani-arakkal-lazar/unet-pet-segmentation">View on GitHub →</a>
+        <a class="gh" href="https://github.com/melani-arakkal-lazar/unet-pet-segmentation">Code on GitHub →</a>
       </div>
-    </article>
-
-    <article class="proj">
-      <div class="pic">
-        <svg viewBox="0 0 520 230" role="img" aria-label="Car detects an oncoming vehicle with a CNN and dims its headlamps">
+</article>
+<article class="card proj s6" data-c="work" tabindex="0" style="background:var(--sand)" aria-label="Auto-Dimming Headlamps for Cars: open details">
+  <div class="vis"><svg viewBox="0 0 520 230" role="img" aria-label="Car detects an oncoming vehicle with a CNN and dims its headlamps">
           <rect x="0" y="150" width="520" height="60" fill="#2b2f33"/>
           <path d="M0 180 H520" stroke="#ffd84a" stroke-width="3" stroke-dasharray="22 16"/>
           <path d="M120 168 L330 142 L330 196 Z" fill="#ffd84a" opacity=".35"/>
@@ -447,216 +430,236 @@ svg text{font-family:Inter,sans-serif}
           </g>
           <g stroke="var(--ink)" stroke-width="2"><path d="M130 42 H186 M320 42 H376"/></g>
           <text x="255" y="100" text-anchor="middle" font-size="13" class="sv-mute">oncoming vehicle → low beam</text>
-        </svg>
-      </div>
-      <div>
+        </svg></div>
+  <div><p class="meta">B.Tech. final project · 09/2023 – 05/2024</p><h3>Auto-Dimming Headlamps for Cars</h3></div>
+  <p class="one">A 13-layer CNN spots oncoming cars and dims the headlamps automatically.</p>
+  <div class="res"><div><b>95.7%</b><span>validation accuracy</span></div></div>
+  <div class="row"><ul class="chips"><li>CNN</li><li>TensorFlow</li><li>95.7%</li></ul><span style="display:flex;gap:6px"><a class="open" style="text-decoration:none;color:var(--ink)" href="https://github.com/melani-arakkal-lazar/auto-dimming-headlamps-cnn">GitHub ↗</a><button class="open" type="button">Details</button></span></div>
+  <div class="det">
         <h3>Auto-Dimming Headlamps for Cars</h3>
         <p class="meta">B.Tech. final project · 09/2023 – 05/2024</p>
         <ul class="tags"><li>TensorFlow</li><li>CNN</li><li>pandas</li><li>Matplotlib</li></ul>
         <dl class="pr"><dt>Challenge</dt><dd>Stop high beams from dazzling oncoming drivers without manual switching.</dd><dt>What I built</dt><dd>A 13-layer TensorFlow CNN that detects oncoming vehicles in camera images, combined with a headlamp concept that dims automatically, swivels with the steering angle and adapts brightness to vehicle speed.</dd></dl>
         <div class="res"><div><b>95.7%</b><span>validation accuracy</span></div></div>
-        <a class="gh" href="https://github.com/melani-arakkal-lazar/auto-dimming-headlamps-cnn">View on GitHub →</a>
+        <a class="gh" href="https://github.com/melani-arakkal-lazar/auto-dimming-headlamps-cnn">Code on GitHub →</a>
       </div>
-    </article>
-
-    <article class="proj">
-      <div class="pic" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center">
-        <img src="assets/raspberry-pi.jpg" alt="Raspberry Pi 5 with Sense HAT showing a message on its LED matrix" style="border-radius:8px" loading="lazy">
-        <img src="assets/pi-terminal.jpg" alt="Terminal output with live temperature, humidity and pressure readings" style="border-radius:8px" loading="lazy">
-      </div>
-      <div>
+</article>
+<article class="card proj s6" data-c="work" tabindex="0" style="background:var(--teal)" aria-label="Sensor Interfacing with Raspberry Pi 5: open details">
+  <div class="vis"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="assets/raspberry-pi.jpg" alt="Raspberry Pi 5 with Sense HAT showing a message on its LED matrix" style="border-radius:8px;aspect-ratio:4/3;object-fit:cover" loading="lazy"><img src="assets/pi-terminal.jpg" alt="Terminal output with live temperature, humidity and pressure readings" style="border-radius:8px;aspect-ratio:4/3;object-fit:cover" loading="lazy"></div></div>
+  <div><p class="meta">M.Sc. Embedded Systems · 2025</p><h3>Sensor Interfacing with Raspberry Pi 5</h3></div>
+  <p class="one">A headless Raspberry Pi 5 streaming live sensor data over SSH.</p>
+  
+  <div class="row"><ul class="chips"><li>Raspberry Pi</li><li>Python</li><li>Linux</li></ul><span style="display:flex;gap:6px"><a class="open" style="text-decoration:none;color:var(--ink)" href="https://github.com/melani-arakkal-lazar/raspberry-pi-sensor-interfacing">GitHub ↗</a><button class="open" type="button">Details</button></span></div>
+  <div class="det">
         <h3>Sensor Interfacing with Raspberry Pi 5</h3>
         <p class="meta">M.Sc. Embedded Systems · 2025</p>
         <ul class="tags"><li>Raspberry Pi 5</li><li>Sense HAT</li><li>Python</li><li>SSH</li><li>Linux</li></ul>
         <dl class="pr"><dt>Challenge</dt><dd>Bring up an embedded board without monitor or keyboard and read its sensors reliably.</dd><dt>What I built</dt><dd>A headless Raspberry Pi 5 over Wi-Fi and SSH, with Python scripts that drive the Sense HAT LED matrix and stream temperature, humidity and pressure every 2 seconds.</dd><dt>Outcome</dt><dd>Live sensor data working; found a temperature bias caused by the sensor sitting close to the CPU.</dd></dl>
-        <a class="gh" href="https://github.com/melani-arakkal-lazar/raspberry-pi-sensor-interfacing">View on GitHub →</a>
+        <a class="gh" href="https://github.com/melani-arakkal-lazar/raspberry-pi-sensor-interfacing">Code on GitHub →</a>
       </div>
-    </article>
+</article>
 
+<section class="card game s12" data-c="play" id="play">
+  <div class="ghead">
+    <div><p class="lbl">Play · 60 seconds</p><h2>You are the robot. No map, just LiDAR.</h2>
+    <p>Like my maze robot, you only see what your sensor sees. Find the yellow goal, then see how your route compares with A*.</p></div>
   </div>
-</section>
-
-<section class="band alt" id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><h3>Robotics</h3><p>ROS 2, Gazebo, TurtleBot3, LiDAR, SLAM (Cartographer, slam_toolbox), A* path planning, multi-robot systems</p></div>
-      <div><h3>Control engineering</h3><p>PD control, LQR, pole placement, Luenberger observer, Kalman filter, system identification</p></div>
-      <div><h3>Programming</h3><p>Python, C++, C, Java, SQL</p></div>
-      <div><h3>AI and computer vision</h3><p>TensorFlow/Keras, CNNs, U-Net, OpenCV, data augmentation, IoU evaluation</p></div>
-      <div><h3>Testing</h3><p>Verification testing, parameter tuning, performance benchmarking, root-cause analysis, pytest</p></div>
-      <div><h3>Embedded and tools</h3><p>Arduino, Raspberry Pi, Linux, SSH, Git/GitHub, AnyLogic, Jira, Confluence, MS Project, MS Office/Excel</p></div>
+  <div class="gwrap">
+    <canvas id="gc" tabindex="0" aria-label="Maze game. Use arrow keys or W A S D to drive the robot." width="840" height="520"></canvas>
+    <div class="side">
+      <div class="hud"><div><b id="hs">0</b><span>your steps</span></div><div><b id="ht">0.0</b><span>seconds</span></div><div><b id="hm">0%</b><span>map explored</span></div><div><b id="hb">–</b><span>best score</span></div></div>
+      <div class="pad" aria-label="Direction buttons"><button class="u" data-d="0,-1" aria-label="Up">↑</button><button class="l" data-d="-1,0" aria-label="Left">←</button><button class="d" data-d="0,1" aria-label="Down">↓</button><button class="r" data-d="1,0" aria-label="Right">→</button></div>
+      <p class="gmsg" id="gm" aria-live="polite">Click the maze, then drive with arrow keys or WASD. On a phone, swipe or use the buttons.</p>
+      <div class="gbtn"><button class="pri" id="gnew">New maze</button><button id="gai">Let A* solve it</button></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="education">
-  <div class="wrap two">
+<section class="card s12" data-c="work">
+  <p class="lbl">How I work</p>
+  <ol class="steps">
+    <li><b>Requirements</b><span>Turn the task into a checklist. Multi-robot V2V: every requirement met.</span></li>
+    <li><b>Model</b><span>Identify the system from data: least-squares fits of step responses.</span></li>
+    <li><b>Build</b><span>ROS 2 nodes in Python, controllers in C++ on Arduino.</span></li>
+    <li><b>Verify</b><span>Measure against metrics: 30 simulation runs, zero deadlocks.</span></li>
+    <li><b>Report</b><span>Technical reports, a scientific poster and presentations.</span></li>
+  </ol>
+</section>
+
+<section class="card s8" data-c="work">
+  <p class="lbl">Skills</p>
+  <div class="sk">
+    <div><h3>Robotics</h3><p>ROS 2, Gazebo, TurtleBot3, LiDAR, SLAM (Cartographer, slam_toolbox), A*, multi-robot systems</p></div>
+    <div><h3>Control</h3><p>PD, LQR, pole placement, Luenberger observer, Kalman filter, system identification</p></div>
+    <div><h3>Programming</h3><p>Python, C++, C, Java, SQL</p></div>
+    <div><h3>AI and vision</h3><p>TensorFlow/Keras, CNNs, U-Net, OpenCV, augmentation, IoU evaluation</p></div>
+    <div><h3>Testing</h3><p>Verification tests, parameter tuning, benchmarking, root-cause analysis, pytest</p></div>
+    <div><h3>Tools</h3><p>Arduino, Raspberry Pi, Linux, SSH, Git, AnyLogic, Jira, Confluence, MS Project, Excel</p></div>
+  </div>
+</section>
+
+<section class="card edu exp s4" data-c="about work" style="background:var(--sky)">
+  <p class="lbl">Experience and languages</p>
+  <h3>Business Analyst</h3><p>Naval Incorporate, Kochi · 2024 – 03/2025. Requirements, data analysis, project specifications.</p>
+  <h3>Internships in India</h3><p>Python &amp; IoT (LCC) · Digital forensics (Federal Academy for Cyber Education)</p>
+  <h3>Languages</h3><p>English C2 · German B1 (in progress) · Malayalam native · Hindi</p>
+  <h3>Certificate</h3><p style="margin-bottom:0">Google Data Analytics Professional Certificate (Coursera, 2023)</p>
+</section>
+
+<section class="card s7" data-c="about">
+  <div class="about">
+    <img src="assets/melani-portrait.jpg" alt="Black-and-white portrait of Melani Arakkal Lazar" loading="lazy">
     <div>
-      <h2>Education</h2>
-      <div class="job">
-        <h3>M.Sc. Intelligent Robotics</h3>
-        <p class="meta">Deggendorf Institute of Technology (THD), Campus Cham · 2025 – expected 03/2028</p>
-      </div>
-      <div class="job">
-        <h3>B.Tech. Computer Science and Engineering</h3>
-        <p class="meta">Adi Shankara Institute of Engineering and Technology (APJ Abdul Kalam Technological University), Kalady, India · 2020 – 2024</p>
-      </div>
-    </div>
-    <div>
-      <h2>Languages and certificates</h2>
-      <div class="job">
-        <h3>English C2 · German B1 (in progress)</h3>
-        <p class="meta">Malayalam native · Hindi professional</p>
-      </div>
-      <div class="job">
-        <h3>Google Data Analytics Professional Certificate</h3>
-        <p class="meta">Coursera, 2023 · IEEE Student Branch member</p>
-      </div>
+      <p class="lbl">A bit about me</p>
+      <h2>I like robots that leave the simulator.</h2>
+      <p>I moved from India to Germany in March 2025 for my M.Sc. in Intelligent Robotics at TH Deggendorf (Campus Cham), and I live in Nuremberg.</p>
+      <p style="margin-bottom:0">In my labs I take projects from code to hardware: a TurtleBot3 that solves a real maze, LQR and PD controllers on Arduino robots, and sensor systems on a Raspberry Pi 5. Next: a working-student role where I do the same on real products.</p>
     </div>
   </div>
 </section>
 
-<section class="band contact" id="contact">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <p class="lead">Available now for working-student positions in the Nuremberg region. Email is the fastest way to reach me.</p>
-    <div class="cl">
-      <div><span>Email</span><a href="mailto:melaniarakkallazar1624@gmail.com">melaniarakkallazar1624@gmail.com</a></div>
-      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/melani-arakkal-lazar">linkedin.com/in/melani-arakkal-lazar</a></div>
-      <div><span>GitHub</span><a href="https://github.com/melani-arakkal-lazar">github.com/melani-arakkal-lazar</a></div>
-    </div>
-    <div class="cta">
-      <a class="btn" href="assets/CV_Melani_Arakkal_Lazar_Robotics_AI.pdf">CV: Robotics, Automation &amp; AI (PDF)</a>
-      <a class="btn ghost" style="color:#e9edf0;border-color:#3a444c" href="assets/CV_Melani_Arakkal_Lazar_Project_Management.pdf">CV: Technical Project Management (PDF)</a>
-    </div>
+<section class="card now s5" data-c="about" style="background:var(--mint)">
+  <p class="lbl">Right now</p>
+  <ul>
+    <li data-i="🤖">Control engineering on robot hardware: next up, distance control on a mecanum robot</li>
+    <li data-i="🇩🇪">Learning German (B1 course)</li>
+    <li data-i="🔎">Looking for a Werkstudent role in robotics, automation, AI or technical PM</li>
+    <li data-i="📍">Nuremberg, can start now, up to 20 h/week</li>
+  </ul>
+</section>
+
+<section class="card chat s7" data-c="about">
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form class="send" id="send">
+    <label class="sr" for="mi">Message to Melani</label>
+    <input id="mi" autocomplete="off" placeholder="Say hi to Melani…">
+    <button aria-label="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  </form>
+  <small>Your message opens in your own email app, nothing is stored here.</small>
+</section>
+
+<section class="card map s5" data-c="about">
+  <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-label="Map: based in Nuremberg, close to Fürth and Erlangen" role="img">
+    <rect width="400" height="260" fill="#24434f"/>
+    <g stroke="#35606e" stroke-width="2" fill="none"><path d="M0 60 L400 40 M0 190 L400 210 M80 0 L120 260 M300 0 L260 260 M0 120 C120 100 260 150 400 120 M150 0 C170 90 140 170 190 260"/></g>
+    <g stroke="#3f7180" stroke-width="5" fill="none" stroke-linecap="round"><path d="M-10 150 C80 140 140 170 210 160 S330 130 410 150"/></g>
+    <path d="M-10 168 C90 160 150 186 214 176 S330 150 410 168" stroke="#5fa8c5" stroke-width="6" fill="none" opacity=".8"/>
+    <g font-family="Montserrat,sans-serif" font-weight="700" font-size="13" fill="#e7f3f6">
+      <circle cx="115" cy="62" r="6" fill="#f7dc86"/><text x="126" y="58">Erlangen</text><text x="126" y="74" font-size="11" fill="#a9cfda" font-weight="600">~20 min by train</text>
+      <circle cx="140" cy="138" r="6" fill="#f7dc86"/><text x="52" y="128">Fürth</text><text x="40" y="144" font-size="11" fill="#a9cfda" font-weight="600">~10 min</text>
+      <circle cx="310" cy="60" r="6" fill="#f7dc86"/><text x="250" y="44">Herzogenaurach →</text>
+    </g>
+    <path d="M115 62 Q170 100 205 142 M140 138 Q170 142 205 148" stroke="#f7dc86" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+    <circle cx="205" cy="146" r="22" fill="#3b82f6" opacity=".25"><animate attributeName="r" values="12;34;12" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="205" cy="146" r="10" fill="#3b82f6" stroke="#fff" stroke-width="3"/>
+  </svg>
+  <span class="pinlbl">📍 Nuremberg, DE</span>
+</section>
+
+<section class="card s7" data-c="about work">
+  <p class="lbl">Tools I use</p>
+  <div class="tools">
+    <div class="tool"><span style="background:#22314e">ROS2</span>ROS 2</div>
+    <div class="tool"><span style="background:#3572a5">Py</span>Python</div>
+    <div class="tool"><span style="background:#00599c">C++</span>C++</div>
+    <div class="tool"><span style="background:#5c3ee8">CV</span>OpenCV</div>
+    <div class="tool"><span style="background:#ef7d00">TF</span>TensorFlow</div>
+    <div class="tool"><span style="background:#00878a">Ard</span>Arduino</div>
+    <div class="tool"><span style="background:#c51a4a">Pi</span>Raspberry Pi</div>
+    <div class="tool"><span style="background:#f26a2b">Gz</span>Gazebo</div>
+    <div class="tool"><span style="background:#2d2f45">Lnx</span>Linux</div>
+    <div class="tool"><span style="background:#f05133">Git</span>Git</div>
+    <div class="tool"><span style="background:#d64b6b">AL</span>AnyLogic</div>
+    <div class="tool"><span style="background:#2684ff">Jira</span>Jira</div>
   </div>
 </section>
-<footer><div class="wrap">© 2026 Melani Arakkal Lazar · Nuremberg, Germany</div></footer>
+
+<section class="card s12" data-c="about work">
+  <p class="lbl">Where I've studied and worked</p>
+  <div class="strip">
+    <div><b>TH Deggendorf</b><span>M.Sc. Intelligent Robotics · 2025 – 03/2028 (expected)</span></div>
+    <div><b>Naval Incorporate</b><span>Business Analyst · 2024 – 03/2025</span></div>
+    <div><b>ASIET Kalady</b><span>B.Tech. Computer Science · 2020 – 2024</span></div>
+  </div>
+</section>
+
+<section class="card end s12" id="contact" data-c="about work play">
+  <h2>Let's build something that moves.</h2>
+  <p>Open to Werkstudent roles in robotics, automation, AI and technical project management around Nuremberg.</p>
+  <div class="btns">
+    <a class="b y" href="mailto:melaniarakkallazar1624@gmail.com">melaniarakkallazar1624@gmail.com</a>
+    <a class="b" href="https://www.linkedin.com/in/melani-arakkal-lazar">LinkedIn</a>
+    <a class="b" href="https://github.com/melani-arakkal-lazar">GitHub</a>
+    <a class="b" href="assets/CV_Melani_Arakkal_Lazar_Robotics_AI.pdf">CV (PDF)</a>
+  </div>
+</section>
+</main>
+<footer>© 2026 Melani Arakkal Lazar · Nuremberg, Germany</footer>
+</div>
+
+<dialog id="dlg"><button class="x" aria-label="Close">×</button><div class="in" id="dlgin"></div></dialog>
 
 <script>
-{
-  const rows = [["Grid A*", 1.42], ["DWA", 0.28], ["TD3 (RL)", 0.08], ["Graph A* (this work)", 0.04]];
-  const max = 1.42;
-  document.getElementById("bars").innerHTML = rows.map(([n, v]) =>
-    `<div class="bar${n.includes("this work") ? " me" : ""}"><span>${n}</span><i style="width:${Math.max(v / max * 100, 2)}%"></i><em>${v.toFixed(2)} s</em></div>`).join("");
-}
-</script>
-<script>
-{
-  const cv = document.getElementById("grid"), ctx = cv.getContext("2d"), st = document.getElementById("stats");
-  const C = 27, R = 15;
-  let W = [], start = [1, 1], goal = [C - 2, R - 2], algo = "astar", plan = null, robot = null, anim = 0, cell = 20;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const key = (x, y) => y * C + x;
-  function newMaze() {
-    W = Array(C * R).fill(1);
-    const stack = [[1, 1]]; W[key(1, 1)] = 0;
-    while (stack.length) {
-      const [x, y] = stack[stack.length - 1];
-      const n = [[2, 0], [-2, 0], [0, 2], [0, -2]].map(([dx, dy]) => [x + dx, y + dy, dx, dy]).filter(([a, b]) => a > 0 && b > 0 && a < C - 1 && b < R - 1 && W[key(a, b)]);
-      if (!n.length) { stack.pop(); continue; }
-      const [a, b, dx, dy] = n[Math.floor(rnd() * n.length)];
-      W[key(x + dx / 2, y + dy / 2)] = 0; W[key(a, b)] = 0; stack.push([a, b]);
-    }
-    for (let i = 0; i < 40; i++) { const x = 1 + Math.floor(rnd() * (C - 2)), y = 1 + Math.floor(rnd() * (R - 2)); if ((x + y) % 2) W[key(x, y)] = 0; }
-    W[key(...start)] = 0; W[key(...goal)] = 0;
-  }
-  function search() {
-    const t0 = performance.now(), h = (x, y) => algo === "astar" ? Math.abs(x - goal[0]) + Math.abs(y - goal[1]) : 0;
-    const g = new Map([[key(...start), 0]]), from = new Map(), seen = [], open = [[h(...start), 0, ...start]], done = new Set();
-    while (open.length) {
-      let bi = 0; for (let i = 1; i < open.length; i++) if (open[i][0] < open[bi][0] || (open[i][0] === open[bi][0] && open[i][1] > open[bi][1])) bi = i;
-      const [, gc, x, y] = open.splice(bi, 1)[0], k = key(x, y);
-      if (done.has(k)) continue; done.add(k); seen.push([x, y]);
-      if (x === goal[0] && y === goal[1]) break;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const a = x + dx, b = y + dy, kk = key(a, b);
-        if (a < 0 || b < 0 || a >= C || b >= R || W[kk] || done.has(kk)) continue;
-        if (!g.has(kk) || gc + 1 < g.get(kk)) { g.set(kk, gc + 1); from.set(kk, k); open.push([gc + 1 + h(a, b), gc + 1, a, b]); }
-      }
-    }
-    const path = []; let k = key(...goal);
-    if (from.has(k) || k === key(...start)) { while (k !== undefined) { path.unshift([k % C, Math.floor(k / C)]); k = from.get(k); } }
-    return { seen, path, ms: performance.now() - t0 };
-  }
-  function size() {
-    const w = cv.clientWidth; cell = w / C; const dpr = devicePixelRatio || 1;
-    cv.height = Math.round(cell * R * dpr); cv.width = Math.round(w * dpr); cv.style.height = cell * R + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(plan ? plan.seen.length : 0, plan ? plan.path.length : 0);
-  }
-  function draw(ns, np) {
-    const s = cell; ctx.fillStyle = "#eef1f4"; ctx.fillRect(0, 0, C * s, R * s);
-    if (plan) {
-      ctx.fillStyle = "rgba(255,138,92,.22)";
-      for (let i = 0; i < ns && i < plan.seen.length; i++) { const [x, y] = plan.seen[i]; ctx.fillRect(x * s + 1, y * s + 1, s - 2, s - 2); }
-      if (np > 1) {
-        ctx.strokeStyle = "#ff5a1f"; ctx.lineWidth = Math.max(3, s * .28); ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath();
-        plan.path.slice(0, np).forEach(([x, y], i) => ctx[i ? "lineTo" : "moveTo"](x * s + s / 2, y * s + s / 2)); ctx.stroke();
-      }
-    }
-    ctx.fillStyle = "#24313d";
-    for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) if (W[key(x, y)]) ctx.fillRect(x * s, y * s, s + .5, s + .5);
-    ctx.strokeStyle = "#0f1720"; ctx.lineWidth = 2; ctx.strokeRect(start[0] * s + 3, start[1] * s + 3, s - 6, s - 6);
-    ctx.fillStyle = "#3b82f6"; ctx.fillRect(goal[0] * s + 2, goal[1] * s + 2, s - 4, s - 4);
-    const [rx, ry, ang] = robot || [start[0], start[1], 0], cx = rx * s + s / 2, cy = ry * s + s / 2;
-    ctx.fillStyle = "rgba(255,90,31,.25)"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, s * 2.2, ang - .6, ang + .6); ctx.fill();
-    ctx.fillStyle = "#2b2f33"; ctx.strokeStyle = "#8d98a1"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, s * .42, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#ff5a1f"; ctx.beginPath(); ctx.arc(cx, cy, s * .18, 0, 7); ctx.fill();
-  }
-  function report(p) {
-    const name = algo === "astar" ? "A*" : "Dijkstra";
-    st.textContent = p.path.length ? `${name}: explored ${p.seen.length} cells, path ${p.path.length - 1} steps, planned in ${p.ms.toFixed(2)} ms` : `${name}: no path. Remove a wall to open a way to the goal.`;
-  }
-  function instant() { cancelAnimationFrame(anim); robot = null; plan = search(); report(plan); draw(plan.seen.length, plan.path.length); }
-  function run() {
-    cancelAnimationFrame(anim); robot = null; plan = search(); report(plan);
-    if (still) { const e = plan.path[plan.path.length - 1]; if (e) robot = [e[0], e[1], 0]; draw(plan.seen.length, plan.path.length); return; }
-    const t0 = performance.now(), T1 = 900, T2 = 500, sp = 9;
-    const step = t => {
-      const e = t - t0;
-      if (e < T1) { draw(Math.ceil(plan.seen.length * e / T1), 0); }
-      else if (e < T1 + T2) { draw(plan.seen.length, Math.ceil(plan.path.length * (e - T1) / T2)); }
-      else {
-        const P = plan.path; if (P.length < 2) { draw(plan.seen.length, P.length); return; }
-        const f = Math.min((e - T1 - T2) / 1000 * sp, P.length - 1), i = Math.floor(f), j = Math.min(i + 1, P.length - 1), u = f - i;
-        robot = [P[i][0] + (P[j][0] - P[i][0]) * u, P[i][1] + (P[j][1] - P[i][1]) * u, Math.atan2(P[j][1] - P[i][1], P[j][0] - P[i][0])];
-        draw(plan.seen.length, P.length); if (f >= P.length - 1) return;
-      }
-      anim = requestAnimationFrame(step);
-    };
-    anim = requestAnimationFrame(step);
-  }
-  let paint = null, drag = null;
-  const at = e => { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / cell), Math.floor((e.clientY - r.top) / cell)]; };
-  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
-  cv.addEventListener("pointerdown", e => {
-    const p = at(e); if (p[0] < 0 || p[1] < 0 || p[0] >= C || p[1] >= R) return;
-    cv.setPointerCapture(e.pointerId);
-    if (same(p, goal)) drag = "goal"; else if (same(p, start)) drag = "start";
-    else { paint = W[key(...p)] ? 0 : 1; W[key(...p)] = paint; }
-    instant();
-  });
-  cv.addEventListener("pointermove", e => {
-    if (paint === null && !drag) return;
-    const p = at(e); if (p[0] < 1 || p[1] < 1 || p[0] >= C - 1 || p[1] >= R - 1) return;
-    if (drag) { if (W[key(...p)] || same(p, drag === "goal" ? start : goal)) return; if (drag === "goal") goal = p; else start = p; }
-    else { if (same(p, start) || same(p, goal) || W[key(...p)] === paint) return; W[key(...p)] = paint; }
-    instant();
-  });
-  const up = () => { paint = null; drag = null; };
-  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-  const pa = document.getElementById("pa"), pd = document.getElementById("pd");
-  const setAlgo = a => { algo = a; pa.setAttribute("aria-pressed", a === "astar"); pd.setAttribute("aria-pressed", a !== "astar"); run(); };
-  pa.onclick = () => setAlgo("astar"); pd.onclick = () => setAlgo("dijkstra");
-  document.getElementById("run").onclick = run;
-  document.getElementById("maze").onclick = () => { seed = Math.floor(Math.random() * 1e9) + 1; start = [1, 1]; goal = [C - 2, R - 2]; newMaze(); run(); };
-  document.getElementById("clr").onclick = () => { W = W.map((v, i) => { const x = i % C, y = Math.floor(i / C); return x === 0 || y === 0 || x === C - 1 || y === R - 1 ? 1 : 0; }); run(); };
-  newMaze(); plan = search(); report(plan);
-  const ro = new ResizeObserver(size); ro.observe(cv); run();
-}
-
+// filter tabs
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.body.dataset.f=b.dataset.f;scrollTo({top:0,behavior:"smooth"})});
+// robot eyes + facts
+{const p=[document.getElementById("p1"),document.getElementById("p2")],bot=document.getElementById("bot"),say=document.getElementById("say");
+addEventListener("pointermove",e=>{const r=bot.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.45,a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(4,Math.hypot(e.clientX-cx,e.clientY-cy)/40);p[0].setAttribute("cx",66+Math.cos(a)*d);p[0].setAttribute("cy",72+Math.sin(a)*d);p[1].setAttribute("cx",94+Math.cos(a)*d);p[1].setAttribute("cy",72+Math.sin(a)*d)});
+const f=["Beep! My maze planner needs 0.04 s per path.","Try the game further down. No map, just LiDAR!","LQR beats guessing gains. Ask me how.","Three robots, one convoy, zero crashes.","My human speaks English C2 and is learning German.","Fun fact: the Pi's temperature sensor reads high because it sits next to the CPU."];let i=0,t;
+bot.onclick=()=>{say.textContent=f[i++%f.length];say.classList.add("on");clearTimeout(t);t=setTimeout(()=>say.classList.remove("on"),3800)};}
+// chat
+{const box=document.getElementById("msgs"),ava='<img src="assets/melani-portrait.jpg" alt="">';
+const add=(h,me)=>{const d=document.createElement("div");d.className="m"+(me?" me":"");d.innerHTML=(me?"":ava)+"<p></p>";d.querySelector("p").textContent=h;box.append(d);box.scrollTop=1e5;return d};
+const seq=["Hii! Glad to see you here 👋","I'm looking for a Werkstudent role in robotics, automation or AI.","Write me a message, I reply fast!"];
+seq.forEach((s,k)=>setTimeout(()=>add(s),400+k*1100));
+document.getElementById("send").onsubmit=e=>{e.preventDefault();const i=document.getElementById("mi"),v=i.value.trim();if(!v)return;add(v,true);i.value="";
+setTimeout(()=>{add("Thanks! Opening your email app so it reaches me 📬");setTimeout(()=>{location.href="mailto:melaniarakkallazar1624@gmail.com?subject="+encodeURIComponent("Hi Melani (from your website)")+"&body="+encodeURIComponent(v)},900)},600)};}
+// project dialogs
+{const dlg=document.getElementById("dlg"),inn=document.getElementById("dlgin");
+document.querySelectorAll(".proj").forEach(c=>{const open=()=>{inn.innerHTML=c.querySelector(".det").innerHTML;dlg.showModal()};c.addEventListener("click",e=>{if(e.target.closest("a"))return;open()});c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
+dlg.querySelector(".x").onclick=()=>dlg.close();dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});}
+// bars
+{const rows=[["Grid A*",1.42],["DWA",.28],["TD3 (RL)",.08],["Graph A* (mine)",.04]];const el=document.getElementById("bars");if(el)el.innerHTML=rows.map(([n,v])=>`<div class="bar${n.includes("mine")?" me":""}"><span>${n}</span><i style="width:${Math.max(v/1.42*100,2)}%"></i><em>${v.toFixed(2)} s</em></div>`).join("");}
+// game
+{const cv=document.getElementById("gc"),g=cv.getContext("2d"),C=21,R=13,cs=40,LID=3.2;
+const $=id=>document.getElementById(id),msg=$("gm");let W,seen,trail,pos,goal,steps,t0,timer,done,auto,gseen,best=+localStorage.getItem("mal_best")||0;
+const k=(x,y)=>y*C+x;if(best)$("hb").textContent=best+"%";
+function maze(){W=Array(C*R).fill(1);const st=[[1,1]];W[k(1,1)]=0;while(st.length){const[x,y]=st[st.length-1];const n=[[2,0],[-2,0],[0,2],[0,-2]].map(([a,b])=>[x+a,y+b,a,b]).filter(([a,b])=>a>0&&b>0&&a<C-1&&b<R-1&&W[k(a,b)]);if(!n.length){st.pop();continue}const[a,b,dx,dy]=n[Math.random()*n.length|0];W[k(x+dx/2,y+dy/2)]=0;W[k(a,b)]=0;st.push([a,b])}
+for(let i=0;i<14;i++){const x=1+(Math.random()*(C-2)|0),y=1+(Math.random()*(R-2)|0);if((x+y)%2&&x%2!==y%2)W[k(x,y)]=0}}
+function los(x0,y0,x1,y1){let dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx+dy,x=x0,y=y0;while(!(x===x1&&y===y1)){if(!(x===x0&&y===y0)&&W[k(x,y)])return false;const e2=2*e;if(e2>=dy){e+=dy;x+=sx}if(e2<=dx){e+=dx;y+=sy}}return true}
+function scan(){const[px,py]=pos;for(let y=Math.max(0,py-4);y<=Math.min(R-1,py+4);y++)for(let x=Math.max(0,px-4);x<=Math.min(C-1,px+4);x++)if(Math.hypot(x-px,y-py)<=LID&&los(px,py,x,y))seen[k(x,y)]=1;
+if(!gseen&&seen[k(...goal)]){gseen=1;say("📷 Camera: yellow goal detected! Go go go.")}
+const free=W.filter(v=>!v).length,s=W.reduce((a,v,i)=>a+(!v&&seen[i]?1:0),0);$("hm").textContent=Math.round(s/free*100)+"%"}
+function astar(){const h=(x,y)=>Math.abs(x-goal[0])+Math.abs(y-goal[1]),gs=new Map([[k(...pos0),0]]),from=new Map(),open=[[h(...pos0),...pos0]],cl=new Set();
+while(open.length){let bi=0;for(let i=1;i<open.length;i++)if(open[i][0]<open[bi][0])bi=i;const[,x,y]=open.splice(bi,1)[0],kk=k(x,y);if(cl.has(kk))continue;cl.add(kk);if(x===goal[0]&&y===goal[1])break;
+for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy,nk=k(a,b);if(W[nk])continue;const ng=gs.get(kk)+1;if(ng<(gs.get(nk)??1e9)){gs.set(nk,ng);from.set(nk,[x,y]);open.push([ng+h(a,b),a,b])}}}
+const p=[goal];let c=goal;while(from.has(k(...c))){c=from.get(k(...c));p.unshift(c)}return p}
+let pos0,apath=null,aprog=0;
+function say(t){msg.textContent=t}
+function reset(){maze();pos=[1,1];pos0=[1,1];goal=[C-2,R-2];seen=new Uint8Array(C*R);trail=[];steps=0;t0=0;done=0;gseen=0;apath=null;clearInterval(timer);clearInterval(auto);$("hs").textContent=0;$("ht").textContent="0.0";scan();draw();say("Click the maze, then drive with arrow keys or WASD. On a phone, swipe or use the buttons.")}
+function move(dx,dy){if(done||auto&&apath)return;const x=pos[0]+dx,y=pos[1]+dy;if(W[k(x,y)]){bump=6;draw();return}
+if(!t0){t0=performance.now();timer=setInterval(()=>$("ht").textContent=((performance.now()-t0)/1000).toFixed(1),100)}
+trail.push(pos);pos=[x,y];steps++;$("hs").textContent=steps;scan();draw();if(x===goal[0]&&y===goal[1])win()}
+let bump=0;
+function win(){done=1;clearInterval(timer);const p=astar(),L=p.length-1,sc=Math.min(100,Math.round(L/steps*100));seen.fill(1);apath=p;aprog=p.length;draw();
+if(sc>best){best=sc;localStorage.setItem("mal_best",sc);$("hb").textContent=sc+"%"}
+say(`Goal! You: ${steps} steps, A*: ${L} steps → score ${sc}%. `+(sc>=90?"Planner-level. Hire this robot 🏆":sc>=65?"Solid exploring! The blue line is the A* route.":"Mazes are hard without a map. That's why I use SLAM + A*."))}
+function solve(){reset();done=1;seen.fill(1);apath=astar();aprog=0;clearInterval(auto);say("A* with the full map: shortest route, no wrong turns.");auto=setInterval(()=>{aprog++;if(aprog<apath.length){pos=apath[aprog];}draw();if(aprog>=apath.length){clearInterval(auto);auto=0;say(`A* needed ${apath.length-1} steps. Now try to match it yourself: press New maze.`)}},70)}
+function draw(){const w=cv.width,h=cv.height,s=Math.min(w/C,h/R);g.fillStyle="#1d2242";g.fillRect(0,0,w,h);
+for(let y=0;y<R;y++)for(let x=0;x<C;x++){const i=k(x,y);if(!seen[i])continue;g.fillStyle=W[i]?"#6b4ce6":"#fffcf3";g.fillRect(x*s,y*s,s+.5,s+.5)}
+// lidar rays
+if(!done){g.save();g.globalAlpha=.18;g.fillStyle="#f7dc86";g.beginPath();g.arc((pos[0]+.5)*s,(pos[1]+.5)*s,LID*s,0,7);g.fill();g.restore()}
+g.fillStyle="#f7dc86";for(const[x,y]of trail){g.beginPath();g.arc((x+.5)*s,(y+.5)*s,s*.12,0,7);g.fill()}
+if(apath){g.strokeStyle="#2563c9";g.lineWidth=s*.22;g.lineCap=g.lineJoin="round";g.beginPath();apath.slice(0,Math.max(1,aprog)).forEach(([x,y],j)=>g[j?"lineTo":"moveTo"]((x+.5)*s,(y+.5)*s));g.stroke()}
+if(seen[k(...goal)]){const[gx,gy]=goal;g.fillStyle="#f7dc86";g.strokeStyle="#1d2242";g.lineWidth=3;g.beginPath();g.arc((gx+.5)*s,(gy+.5)*s,s*.36,0,7);g.fill();g.stroke();g.fillStyle="#1d2242";g.font=`800 ${s*.4}px Montserrat,sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillText("★",(gx+.5)*s,(gy+.52)*s)}
+const[rx,ry]=pos,cx=(rx+.5)*s+(bump?(bump%2?3:-3):0),cy=(ry+.5)*s;g.fillStyle="#1d2242";g.strokeStyle="#fff";g.lineWidth=3;g.beginPath();g.arc(cx,cy,s*.38,0,7);g.fill();g.stroke();g.fillStyle="#e5484d";g.beginPath();g.arc(cx,cy,s*.14,0,7);g.fill();
+if(bump){bump--;requestAnimationFrame(draw)}}
+const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
+cv.addEventListener("keydown",e=>{const d=dirs[e.key];if(d){e.preventDefault();move(...d)}});
+cv.addEventListener("pointerdown",e=>{cv.focus();sx=e.clientX;sy=e.clientY});let sx=0,sy=0;
+cv.addEventListener("pointerup",e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;Math.abs(dx)>Math.abs(dy)?move(Math.sign(dx),0):move(0,Math.sign(dy))});
+document.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>move(...b.dataset.d.split(",").map(Number)));
+$("gnew").onclick=()=>{reset();cv.focus()};$("gai").onclick=solve;reset();}
 </script>
 </body>
 </html>
